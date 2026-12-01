@@ -167,4 +167,27 @@ footer.site .copy { margin-top: 28px; font-size: 14px; }
   .final { padding: 28px; }
   footer.site .cols { grid-template-columns: 1fr; }
 }
+/* Shorter phone page (2026-12-01): about half the scrolling, same content. */
+@media (max-width: 640px) {
+  section { padding: 40px 0; }
+  .sec-head { margin-bottom: 20px; }
+  /* App preview: the first two rows of products and the ticket, not the whole till. */
+  .mock-grid .tile:nth-child(n+4) { display: none; }
+  /* Features: two small cards per row. */
+  .features { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { padding: 14px; border-radius: 16px; }
+  .card .ico { transform: scale(.85); transform-origin: 0 0; }
+  .card h3 { margin: 8px 0 4px; font-size: 15px; line-height: 1.3; }
+  .card p { font-size: 13.5px; line-height: 1.45; }
+  /* Plans: swipe sideways instead of three tall cards one under the other. */
+  .plans { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 4px 14px; margin-inline: -4px; scrollbar-width: none; }
+  .plans::-webkit-scrollbar { display: none; }
+  .plan { flex: 0 0 84%; scroll-snap-align: center; padding: 20px; }
+  .plan li { font-size: 15px; }
+  .steps { gap: 10px; }
+  .final { padding: 24px; }
+  footer.site { padding: 32px 0 28px; margin-top: 24px; }
+  footer.site .cols { grid-template-columns: 1fr 1fr; gap: 18px; }
+  footer.site .cols > :first-child { grid-column: 1 / -1; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
