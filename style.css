@@ -191,3 +191,10 @@ footer.site .copy { margin-top: 28px; font-size: 14px; }
   footer.site .cols > :first-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Download section (2026-12-02) */
+.downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card.dl { display: flex; flex-direction: column; gap: 4px; }
+.card.dl p { flex: 1; margin-bottom: 14px; }
+.card.dl .btn { align-self: flex-start; }
+@media (max-width: 960px) { .downloads { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .downloads { gap: 10px; } .card.dl .btn { align-self: stretch; text-align: center; justify-content: center; } }
