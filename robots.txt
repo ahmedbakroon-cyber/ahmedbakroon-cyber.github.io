@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://posforyou.me/sitemap.xml
