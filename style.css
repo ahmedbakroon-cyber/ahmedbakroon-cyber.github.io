@@ -24,7 +24,7 @@
   --font:"Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; } /* the bar on top is 72px: a heading jumped to stays under it */
 body { margin: 0; background: var(--bone); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 img, svg { display: block; }
 a { color: var(--paprika-strong); }
@@ -232,7 +232,7 @@ footer.site .copy { margin-top: 28px; font-size: 14px; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .login, .head-actions .btn { display: none; }
+  .head-actions .btn { display: none; }
   .hero { padding-top: 36px; }
   .features, .plans { grid-template-columns: 1fr; }
   .mock-inner { grid-template-columns: 1fr; }
@@ -606,4 +606,10 @@ html[data-lang="tr"] .lost [data-lost]:not([data-lost="tr"]), html[data-lang="en
   .more .feature-links { margin-top: 26px; gap: 6px 22px; font-size: 16px; }
   .faq > h2 { margin-bottom: 10px; }
   .faq summary { padding-block: 15px; }
+}
+
+/* Review 2026-12-22: on phones the WhatsApp button steps aside over the headline and the prices (they have their own buttons). */
+@media (max-width: 640px) {
+  .wa-float { transition: opacity .2s, visibility .2s; }
+  .wa-float.away { opacity: 0; visibility: hidden; }
 }

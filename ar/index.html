@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=7a10d38caf">
+<link rel="stylesheet" href="../style.css?v=edc929892a">
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -128,6 +128,16 @@ if (film && play) {
     if (started) started.catch(function () { play.hidden = true; }); // could not start: leave the browser's own controls
   });
   film.addEventListener('play', function () { film.controls = true; play.hidden = true; film.focus(); });
+}
+// Phones: the WhatsApp button steps aside while the headline or the prices are on screen; without this script it stays.
+var wa = document.querySelector('.wa-float');
+if (wa && 'IntersectionObserver' in window) {
+  var over = new Set();
+  var watch = new IntersectionObserver(function (seen) {
+    seen.forEach(function (s) { if (s.isIntersecting) over.add(s.target); else over.delete(s.target); });
+    wa.classList.toggle('away', over.size > 0);
+  });
+  document.querySelectorAll('.hero, .pricing').forEach(function (el) { watch.observe(el); });
 }
 // Journey: one step open at a time; without this script every step stays open.
 var steps = document.querySelector('.jsteps');
