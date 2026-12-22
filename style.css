@@ -608,6 +608,15 @@ html[data-lang="tr"] .lost [data-lost]:not([data-lost="tr"]), html[data-lang="en
   .faq summary { padding-block: 15px; }
 }
 
+header.site .login { white-space: nowrap; }
+@media (max-width: 540px) { .brand > span { display: none; } }
+@media (max-width: 385px) { /* 360 px phones: everything stays inside the bar */
+  header.site .wrap { gap: 6px; }
+  header.site .login { padding: 0; font-size: 13px; }
+  header.site .langs a { min-width: 0; padding-inline: 6px; font-size: 12px; }
+  header.site .btn { padding-inline: 9px; font-size: 13px; }
+}
+@media (max-width: 345px) { header.site .login { display: none; } }
 /* Review 2026-12-22: on phones the WhatsApp button steps aside over the headline and the prices (they have their own buttons). */
 @media (max-width: 640px) {
   .wa-float { transition: opacity .2s, visibility .2s; }
