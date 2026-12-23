@@ -542,7 +542,6 @@ header.site .login { white-space: nowrap; }
 @media (max-width: 385px) { /* 360 px phones: everything stays inside the bar */
   header.site .wrap { gap: 6px; }
   header.site .login { padding: 0; font-size: 13px; }
-  header.site .langs a { min-width: 0; padding-inline: 6px; font-size: 12px; }
   header.site .btn { padding-inline: 9px; font-size: 13px; }
 }
 @media (max-width: 345px) { header.site .login { display: none; } }
@@ -713,31 +712,84 @@ header.site .login { white-space: nowrap; }
 @media (max-width: 899px) { .jhint .phone-only { display: inline; } .jhint .wide-only { display: none; } }
 @media (min-width: 641px) and (max-width: 960px) { .demo-copy .btn { width: fit-content; } }
 
-/* Header on every page (owner, 2026-12-23): one language button; below the laptop width the section links are in a menu. */
+/* Header on every page (owner, 2026-12-23): one language button; below the laptop width the section links are in a menu.
+   Both open quiet dark lists in the page's own colours, never a white box over the headline. */
 .drop { position: relative; }
 .drop, .drop[open] { border: 0; padding: 0; margin: 0; background: none; }
-.drop > summary { border: 0; margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 12px; list-style: none; cursor: pointer; color: var(--on-night); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.drop > summary { border: 0; margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 999px; list-style: none; cursor: pointer; color: var(--on-night); font-size: 15px; font-weight: 700; white-space: nowrap; transition: background-color .2s, scale .35s var(--spring); }
 .drop > summary::-webkit-details-marker { display: none; }
 header.site .drop > summary::after, header.site .drop > summary::before { content: none; display: none; }
 .drop > summary:hover, .drop[open] > summary { background: var(--night-2); }
-.drop[open].langs > summary svg { transform: rotate(180deg); }
-.drop .sheet { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 6; min-width: 160px; padding: 8px; border-radius: 16px; background: var(--lit); display: grid; box-shadow: 0 18px 50px rgb(4 7 13 / .5); }
-.drop .sheet a { display: flex; align-items: center; min-height: 46px; min-width: 0; padding: 0 14px; border-radius: 10px; color: var(--lit-ink); font-size: 16px; font-weight: 700; text-decoration: none; }
-.drop .sheet a:hover { background: rgb(17 24 39 / .08); color: var(--lit-ink); }
+.drop.langs > summary > svg { transition: rotate .3s ease; }
+.drop[open].langs > summary > svg { rotate: 180deg; }
+.drop .short { display: none; }
+.drop .sheet { position: absolute; top: calc(100% + 10px); inset-inline-end: 0; z-index: 6; display: grid; gap: 2px; padding: 6px; border: 1px solid var(--night-line); border-radius: 16px; background: var(--night-2); box-shadow: 0 16px 40px rgb(4 7 13 / .45); }
+.drop .sheet a { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 44px; min-width: 0; padding: 0 12px; border-radius: 11px; color: var(--on-night); font-size: 15px; font-weight: 600; text-decoration: none; }
+.drop .sheet a:hover { background: rgb(255 255 255 / .07); color: var(--on-night); }
 .langs { display: block; padding: 0; background: none; }
+.langs .sheet { width: 156px; }
+.langs .sheet a:not([aria-current]) { color: var(--on-night-2); }
+.langs .sheet a[aria-current="true"] { background: none; }
+.langs .tick { color: var(--paprika-light); }
+.burger { position: relative; display: block; width: 18px; height: 10px; }
+.burger i { position: absolute; inset-inline: 0; height: 2px; border-radius: 2px; background: currentColor; transition: translate .3s ease, rotate .3s ease, width .3s ease; }
+.burger i:first-child { top: 0; }
+.burger i:last-child { bottom: 0; width: 12px; }
+.drop[open] .burger i:first-child { translate: 0 4px; rotate: 45deg; }
+.drop[open] .burger i:last-child { translate: 0 -4px; rotate: -45deg; width: 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .drop[open] .sheet { animation: drop-in .22s cubic-bezier(.22, 1, .36, 1); transform-origin: top; }
+  @keyframes drop-in { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+}
 .drop.menu { display: none; }
 header.site .menu .login { display: none; }
 @media (max-width: 960px) {
   .drop.menu { display: block; }
-  .drop.menu > summary { width: 44px; padding: 0; }
-  .drop.menu .sheet { width: min(290px, calc(100vw - 32px)); }
+  .drop.menu > summary, .drop.langs > summary { width: 40px; min-height: 40px; padding: 0; background: var(--night-2); }
+  .drop.langs > summary { font-size: 14px; }
+  .drop.langs > summary { width: auto; padding: 0 12px; }
+  .drop.langs > summary > svg, .drop .full { display: none; }
+  .drop .short { display: inline-flex; align-items: center; gap: 6px; }
+  .drop[open] > summary { background: var(--night-line); }
+  /* the menu is a part of the header: as wide as the page, one line per section */
+  .drop.menu { position: static; }
+  .drop.menu .sheet { inset-inline: 0; top: 100%; gap: 0; padding: 4px max(20px, env(safe-area-inset-left)) 18px; border: 0; border-bottom: 1px solid var(--night-line); border-radius: 0 0 22px 22px; background: var(--night); box-shadow: 0 30px 40px -12px rgb(4 7 13 / .7); }
+  .drop.menu .sheet a { min-height: 54px; padding: 0; border-radius: 0; border-bottom: 1px solid var(--night-line); font-size: 18px; font-weight: 500; }
+  .drop.menu .sheet a:last-child, .drop.menu .sheet a:hover { background: none; }
 }
+@media (min-width: 641px) and (max-width: 960px) { .drop.menu .sheet > a:nth-last-child(2) { border-bottom: 0; } }
 @media (max-width: 640px) {
-  header.site .head-actions { gap: 4px; }
+  header.site .head-actions { gap: 8px; }
   header.site .head-actions > .login { display: none; }
-  header.site .menu .login { display: flex; padding: 0 14px; font-size: 16px; margin-top: 6px; border: 1px solid rgb(17 24 39 / .2); justify-content: center; }
-  .langs > summary { padding: 0 8px; }
-  .drop.menu > summary { margin-inline-end: -10px; }
+  header.site .menu .sheet .login { display: flex; min-height: 54px; padding: 0; font-size: 18px; border: 0; color: var(--paprika-light); justify-content: flex-start; }
+}
+
+/* The WhatsApp button says what it is when the mouse is over it. */
+.wa-float span { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 700; font-size: 15px; opacity: 0; transition: max-width .35s cubic-bezier(.22, 1, .36, 1), opacity .2s, margin .35s; }
+@media (hover: hover) and (pointer: fine) {
+  .wa-float { width: auto; min-width: 56px; padding: 0 13px; border-radius: 28px; text-decoration: none; }
+  .wa-float:is(:hover, :focus-visible) span { max-width: 240px; opacity: 1; margin-inline-start: 10px; }
+}
+
+/* Small movements (owner, 2026-12-23): they answer a touch or a mouse, can be stopped at any point, and are off for reduced motion. */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+@supports (transition-timing-function: linear(0, 1)) { :root { --spring: linear(0, .42 12%, .86 24%, 1.08 36%, 1.1 44%, 1.03 58%, .99 72%, 1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: scale .35s var(--spring), translate .35s cubic-bezier(.22, 1, .36, 1), background-color .2s; }
+  .btn:active, .drop > summary:active, .play:active { scale: .95; transition-duration: .09s; }
+  .demo-card, .plan:not(.selected) { background-image: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px), rgb(255 255 255 / .09), transparent 70%); }
+  /* a question opens from where it stands */
+  .faq details { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; overflow: clip; transition: height .32s cubic-bezier(.22, 1, .36, 1), content-visibility .32s allow-discrete; }
+  .faq details[open]::details-content { height: auto; }
+  /* page to page: forward comes from the right, back from the left */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: .14s ease-in both page-out; }
+  ::view-transition-new(root) { animation: .28s cubic-bezier(.22, 1, .36, 1) both page-in; }
+  @keyframes page-out { to { opacity: 0; } }
+  @keyframes page-in { from { opacity: 0; transform: translateX(48px); } }
+  @keyframes page-back { from { opacity: 0; transform: translateX(-48px); } }
+  :root[data-nav="back"]::view-transition-new(root) { animation-name: page-back; }
 }
 
 /* Phones and upright tablets: ONE picture. The till large, the tablet and the phone standing in front of it, and the
