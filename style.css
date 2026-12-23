@@ -491,7 +491,17 @@ html[lang="ar"] :is(h1, h2, h3, .price) { letter-spacing: 0; }
 .hero-video .play:focus-visible b { outline: 3px solid var(--paprika-light); outline-offset: 3px; }
 .hero-video .play span { width: 0; height: 0; border-block: 9px solid transparent; border-left: 15px solid var(--action); }
 .hero-video .play[hidden] { display: none; }
-.hero-video.playing figcaption { margin-top: 24px; }
+.hero-video.running .play span { width: 14px; height: 16px; border: solid var(--action); border-width: 0 5px; }
+/* The two ways to try it, side by side under the first words; one under the other on phones. */
+.hero2 .cta-row { gap: 16px 28px; }
+footer.site .cols > div { min-width: 0; overflow-wrap: anywhere; } /* 320 px phones */
+.hero2 .cta-row .way { display: grid; gap: 8px; align-content: start; flex: 0 1 auto; max-width: 300px; }
+.hero2 .cta-row .way small { font-size: 15px; line-height: 1.5; color: var(--on-night-2); }
+@media (min-width: 961px) {
+  .hero2 .cta-row { display: grid; grid-template: auto auto / minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px 16px; }
+  .hero2 .cta-row .way { grid-row: 1 / 3; grid-template-rows: subgrid; max-width: none; }
+  .hero2 .cta-row .btn { padding-inline: 14px; text-align: center; }
+}
 @media (max-width: 960px) {
   .hero2 { padding-top: 24px; }
   .hero2 > .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 26px; }
@@ -624,6 +634,9 @@ header.site .login { white-space: nowrap; }
   .hero2 > .wrap { gap: 14px; }
   .hero2 .hero-copy .lead { font-size: 17px; line-height: 1.6; margin-bottom: 16px; }
   .hero2 .cta-row .btn { width: 100%; }
+  .hero2 .cta-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero2 .cta-row .btn { text-align: center; }
+  .hero2 .cta-row .way { max-width: none; gap: 6px; }
   .hero2 .hero-copy .note { margin-top: 8px; }
   .to-prices { margin-top: 0; }
   .hero-video .play b { width: 62px; height: 62px; }
@@ -797,11 +810,18 @@ header.site .menu .login { display: none; }
 @media (max-width: 960px) {
   .js .hero2 .hero-video, .js .hero2 .scene { grid-area: 3 / 1; width: 100%; max-width: 660px; margin: 6px auto 0; }
   .js .hero2 .scene { display: block; position: relative; padding-bottom: 44px; }
-  .js .hero-video { position: relative; align-self: stretch; min-height: 100%; }
+  /* The devices alone give this place its height, before and after the film starts: the film (taken out of the flow) opens
+     exactly on the till's own screen, which keeps its stand. It used to add its height to theirs and leave a tall gap. */
+  .js .hero2 .hero-video { position: absolute; grid-area: 3 / 1 / 4 / 2; inset: 6px 0 0; margin: 0 auto; }
+  .js .hero-video .stage { box-sizing: border-box; padding: 1.9%; border: 2px solid #3A4966; border-radius: 16px; outline: 0; }
+  .js .hero-video video { border-radius: 8px; }
   .js .hero-video:not(.playing) { z-index: 2; }
   .js .hero-video:not(.playing) .stage { visibility: hidden; }
   .js .hero-video.playing { z-index: 3; }
-  .js .hero-video.playing + .scene { visibility: hidden; }
+  .js .hero-video.playing + .scene :is(.dev-tablet, .dev-phone) { visibility: hidden; }
+  .js .hero-video.playing .play { inset: auto 0 0; width: fit-content; min-width: 200px; height: 44px; margin-inline: auto; }
+  .js .hero-video.playing .play span { display: none; }
+  .js .hero-video.playing .play b { width: auto; height: auto; margin: 0; background: none; box-shadow: none; }
   .js .hero-video .play em { width: auto; height: auto; overflow: visible; clip-path: none; bottom: 0; inset-inline: 0; font-size: 17px; line-height: 32px; text-align: center; color: var(--on-night); text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: 2px; text-underline-offset: 7px; }
   .js .hero-video .play b { background: var(--lit); box-shadow: 0 0 0 8px rgb(17 24 39 / .55); margin-bottom: 96px; }
   .js .hero2 .dev figcaption { display: none; }

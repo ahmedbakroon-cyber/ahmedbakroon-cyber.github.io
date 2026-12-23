@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=839f4abd29">
+<link rel="stylesheet" href="style.css?v=0cb5d98e51">
 <script>document.documentElement.classList.add('js');</script>
 <script>
 addEventListener('pagereveal', function (ev) {
@@ -92,13 +92,14 @@ addEventListener('pagereveal', function (ev) {
   <div class="hero-copy">
     <p class="lead">Kafe ve restoranlar için: misafir telefonundan sipariş verir, kasiyer onaylar, sipariş mutfağa gider. Stok, vardiya ve raporlar da içinde.</p>
     <div class="cta-row" data-hero-actions>
-      <a class="btn btn-primary" href="https://app.posforyou.me/try?lang=tr" data-demo="system">Sistemi örnek restoranda deneyin</a>
+      <span class="way"><a class="btn btn-primary" href="https://app.posforyou.me/try?lang=tr" data-demo="system">Sistemi örnek restoranda deneyin</a><small>İşletme sahibi olarak: kasa, mutfak ve raporlar</small></span>
+      <span class="way"><a class="btn btn-ghost" href="https://app.posforyou.me/demo?lang=tr" data-demo="menu">Örnek menüyü açın</a><small>Misafir olarak: telefonda görünen menü</small></span>
     </div>
-    <span class="note">Hemen açılır, kayıt gerekmez.</span>
+    <span class="note">İkisi de hemen açılır, kayıt gerekmez.</span>
     <a class="to-prices" href="#fiyatlar">Fiyatlar</a>
   </div>
   <figure class="hero-video"><div class="stage"><video controls muted playsinline preload="none" width="1280" height="800" poster="video/demo-tr.jpg" aria-label="Bir dakikalık video: QR taramadan bölünmüş hesaba ve değerlendirmeye kadar tek bir masa, demo restoranın gerçek ekranlarıyla."><source src="video/demo-tr.mp4" type="video/mp4"></video></div>
-    <button type="button" class="play" hidden><b><span aria-hidden="true"></span><em>Bir dakikada izleyin</em></b></button>
+    <button type="button" class="play" data-pause="Videoyu duraklatın" data-resume="Videoya devam edin" hidden><b><span aria-hidden="true"></span><em>Bir dakikada izleyin</em></b></button>
     <figcaption>Bir dakikalık video: QR taramadan bölünmüş hesaba ve değerlendirmeye kadar tek bir masa, demo restoranın gerçek ekranlarıyla.</figcaption></figure>
   <div class="scene">
     <figure class="dev dev-desktop"><div class="frame"><img src="img/cashier-tr.webp" width="1600" height="1000" alt="Açık sipariş ve Öde butonu olan kasa ekranı" loading="lazy" decoding="async"></div><figcaption>Kasa · dokunmatik ekran</figcaption></figure>
@@ -164,15 +165,25 @@ addEventListener('pagereveal', function (ev) {
 </div></footer>
 <script>
 // Hero video: a big play button under the film's own first picture; without this script the browser's own controls stay.
+// The button never leaves the page: once the film has started it pauses and continues it, so nothing below ever moves.
 var film = document.querySelector('.hero-video video'), play = document.querySelector('.hero-video .play');
 if (film && play) {
+  var figure = film.closest('.hero-video'), word = play.querySelector('em'), first = word.textContent;
+  var open = function () { film.controls = true; figure.classList.add('playing'); };
+  var tell = function () {
+    figure.classList.toggle('running', !film.paused);
+    word.textContent = !film.paused ? play.getAttribute('data-pause') : film.ended ? first : play.getAttribute('data-resume');
+  };
   film.controls = false; play.hidden = false;
-  play.addEventListener('click', function () { film.controls = true; film.muted = false;
+  play.addEventListener('click', function () {
+    if (!film.paused) { film.pause(); return; }
+    if (!figure.classList.contains('playing')) film.muted = false;
     var started = film.play();
-    if (started) started.catch(function () { play.hidden = true; film.closest('.hero-video').classList.add('playing'); }); // could not start: leave the browser's own controls
+    if (started) started.catch(open); // could not start: leave the browser's own controls
   });
-  film.addEventListener('click', function () { if (!play.hidden) play.click(); }); // the film's own first picture plays it too
-  film.addEventListener('play', function () { film.controls = true; play.hidden = true; film.closest('.hero-video').classList.add('playing'); film.focus(); });
+  film.addEventListener('click', function () { if (!figure.classList.contains('playing')) play.click(); }); // the film's own first picture plays it too
+  film.addEventListener('play', function () { open(); tell(); });
+  film.addEventListener('pause', tell); film.addEventListener('ended', tell);
 }
 // Phones: the WhatsApp button steps aside while the headline, the steps or the prices are on screen; without this script it stays.
 var wa = document.querySelector('.wa-float');

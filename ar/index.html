@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=839f4abd29">
+<link rel="stylesheet" href="../style.css?v=0cb5d98e51">
 <script>document.documentElement.classList.add('js');</script>
 <script>
 addEventListener('pagereveal', function (ev) {
@@ -82,13 +82,14 @@ addEventListener('pagereveal', function (ev) {
   <div class="hero-copy">
     <p class="lead">للمقاهي والمطاعم: يطلب الضيف من هاتفه، ويوافق الكاشير، ويصل الطلب إلى المطبخ. ومعه المخزون والورديات والتقارير.</p>
     <div class="cta-row" data-hero-actions>
-      <a class="btn btn-primary" href="https://app.posforyou.me/try?lang=ar" data-demo="system">جرّب النظام في مطعم نموذجي</a>
+      <span class="way"><a class="btn btn-primary" href="https://app.posforyou.me/try?lang=ar" data-demo="system">جرّب النظام في مطعم نموذجي</a><small>كصاحب مطعم: الكاشير والمطبخ والتقارير</small></span>
+      <span class="way"><a class="btn btn-ghost" href="https://app.posforyou.me/demo?lang=ar" data-demo="menu">افتح المنيو النموذجي</a><small>كزبون: المنيو كما يظهر على هاتفه</small></span>
     </div>
-    <span class="note">يفتح فورًا، دون تسجيل.</span>
+    <span class="note">يفتح الاثنان فورًا، دون تسجيل.</span>
     <a class="to-prices" href="#pricing">الأسعار</a>
   </div>
   <figure class="hero-video"><div class="stage"><video controls muted playsinline preload="none" width="1280" height="800" poster="../video/demo-ar.jpg" aria-label="فيديو مدته دقيقة: طاولة واحدة من مسح رمز QR إلى تقسيم الحساب والتقييم، بشاشات حقيقية من المطعم التجريبي."><source src="../video/demo-ar.mp4" type="video/mp4"></video></div>
-    <button type="button" class="play" hidden><b><span aria-hidden="true"></span><em>شاهد النظام في دقيقة</em></b></button>
+    <button type="button" class="play" data-pause="أوقف الفيديو" data-resume="تابع الفيديو" hidden><b><span aria-hidden="true"></span><em>شاهد النظام في دقيقة</em></b></button>
     <figcaption>فيديو مدته دقيقة: طاولة واحدة من مسح رمز QR إلى تقسيم الحساب والتقييم، بشاشات حقيقية من المطعم التجريبي.</figcaption></figure>
   <div class="scene">
     <figure class="dev dev-desktop"><div class="frame"><img src="../img/cashier-ar.webp" width="1600" height="1000" alt="شاشة الكاشير وفيها طلب مفتوح وزر الدفع" loading="lazy" decoding="async"></div><figcaption>الكاشير · شاشة لمس</figcaption></figure>
@@ -154,15 +155,25 @@ addEventListener('pagereveal', function (ev) {
 </div></footer>
 <script>
 // Hero video: a big play button under the film's own first picture; without this script the browser's own controls stay.
+// The button never leaves the page: once the film has started it pauses and continues it, so nothing below ever moves.
 var film = document.querySelector('.hero-video video'), play = document.querySelector('.hero-video .play');
 if (film && play) {
+  var figure = film.closest('.hero-video'), word = play.querySelector('em'), first = word.textContent;
+  var open = function () { film.controls = true; figure.classList.add('playing'); };
+  var tell = function () {
+    figure.classList.toggle('running', !film.paused);
+    word.textContent = !film.paused ? play.getAttribute('data-pause') : film.ended ? first : play.getAttribute('data-resume');
+  };
   film.controls = false; play.hidden = false;
-  play.addEventListener('click', function () { film.controls = true; film.muted = false;
+  play.addEventListener('click', function () {
+    if (!film.paused) { film.pause(); return; }
+    if (!figure.classList.contains('playing')) film.muted = false;
     var started = film.play();
-    if (started) started.catch(function () { play.hidden = true; film.closest('.hero-video').classList.add('playing'); }); // could not start: leave the browser's own controls
+    if (started) started.catch(open); // could not start: leave the browser's own controls
   });
-  film.addEventListener('click', function () { if (!play.hidden) play.click(); }); // the film's own first picture plays it too
-  film.addEventListener('play', function () { film.controls = true; play.hidden = true; film.closest('.hero-video').classList.add('playing'); film.focus(); });
+  film.addEventListener('click', function () { if (!figure.classList.contains('playing')) play.click(); }); // the film's own first picture plays it too
+  film.addEventListener('play', function () { open(); tell(); });
+  film.addEventListener('pause', tell); film.addEventListener('ended', tell);
 }
 // Phones: the WhatsApp button steps aside while the headline, the steps or the prices are on screen; without this script it stays.
 var wa = document.querySelector('.wa-float');
