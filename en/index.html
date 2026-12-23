@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=2ecaabbfed">
+<link rel="stylesheet" href="../style.css?v=583345b1ad">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,8 +39,7 @@
 <main id="main">
 <section class="hero hero2"><div class="wrap">
   <h1>Serve faster. Make fewer mistakes. Know every lira.</h1>
-  <figure class="hero-video"><div class="stage"><video controls muted playsinline preload="none" width="1280" height="800" poster="../video/demo-en.jpg" aria-label="One-minute video: one table from the QR scan to the split bill and the review, with real screens from the demo restaurant."><source src="../video/demo-en.mp4" type="video/mp4"></video>
-    <picture class="cover"><source media="(max-width: 820px)" srcset="../img/cashier-p-en.webp" width="592" height="1060"><img src="../img/cashier-en.webp" width="1600" height="1000" alt="Cashier screen with an open order and the Pay button" fetchpriority="high" decoding="async"></picture><noscript><style>.hero-video .cover { display: none; } .hero-video .stage video { display: block !important; }</style></noscript></div>
+  <figure class="hero-video"><div class="stage"><video controls muted playsinline preload="none" width="1280" height="800" poster="../video/demo-en.jpg" aria-label="One-minute video: one table from the QR scan to the split bill and the review, with real screens from the demo restaurant."><source src="../video/demo-en.mp4" type="video/mp4"></video></div>
     <button type="button" class="play" hidden><b><span aria-hidden="true"></span>Watch it in one minute</b></button>
     <figcaption>One-minute video: one table from the QR scan to the split bill and the review, with real screens from the demo restaurant.</figcaption></figure>
   <div class="hero-copy">
@@ -122,7 +121,7 @@
   <div class="copy">© 2026 POS For You</div>
 </div></footer>
 <script>
-// Hero video: a big play button over the picture; without this script the browser's own controls stay.
+// Hero video: a big play button under the film's own first picture; without this script the browser's own controls stay.
 var film = document.querySelector('.hero-video video'), play = document.querySelector('.hero-video .play');
 if (film && play) {
   film.controls = false; play.hidden = false;
@@ -130,6 +129,7 @@ if (film && play) {
     var started = film.play();
     if (started) started.catch(function () { play.hidden = true; film.closest('.hero-video').classList.add('playing'); }); // could not start: leave the browser's own controls
   });
+  film.addEventListener('click', function () { if (!play.hidden) play.click(); }); // the film's own first picture plays it too
   film.addEventListener('play', function () { film.controls = true; play.hidden = true; film.closest('.hero-video').classList.add('playing'); film.focus(); });
 }
 // Phones: the WhatsApp button steps aside while the headline, the steps or the prices are on screen; without this script it stays.
