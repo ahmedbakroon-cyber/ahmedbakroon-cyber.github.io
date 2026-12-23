@@ -23,7 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=67ff5513de">
+<link rel="stylesheet" href="../style.css?v=323515ddbc">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -31,11 +32,26 @@
   <a class="brand" href="../ar/" aria-label="POS For You"><svg width="36" height="36" viewBox="0 0 112 112" aria-hidden="true"><rect width="112" height="112" rx="30" fill="#E4572E"/><path d="M32 22 H80 V84 L74 90 L68 84 L62 90 L56 84 L50 90 L44 84 L38 90 L32 84 Z" fill="#FFFFFF"/><path d="M44 38 H60 a10 10 0 0 1 0 20 H52 V72 H44 Z M52 45 V51 H59 a3 3 0 0 0 0 -6 Z" fill="#111827" fill-rule="evenodd"/></svg><span>POS <span class="for">For You</span></span></a>
   <nav class="main" aria-label="القائمة الرئيسية"><a href="/ar/#features">المزايا</a><a href="/ar/#pricing">الأسعار</a><a href="/ar/#faq">الأسئلة الشائعة</a><a href="/ar/#contact">تواصل معنا</a></nav>
   <div class="head-actions">
-    <nav class="langs" aria-label="اختيار اللغة"><a href="/gizlilik.html" lang="tr" hreflang="tr">TR</a><a href="/en/privacy.html" lang="en" hreflang="en">EN</a><a href="/ar/privacy.html" lang="ar" hreflang="ar" aria-current="page">AR</a></nav>
+    <details class="drop langs"><summary aria-label="اختيار اللغة: العربية">العربية<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sheet"><a href="/en/privacy.html" lang="en" hreflang="en" data-lang="en">English</a><a href="/gizlilik.html" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></div></details>
     <a class="login" href="https://app.posforyou.me/login?lang=ar">تسجيل الدخول</a>
     <a class="btn btn-primary btn-sm" href="https://app.posforyou.me/signup?lang=ar">ابدأ مجانًا</a>
+    <details class="drop menu"><summary aria-label="القائمة الرئيسية"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="sheet" aria-label="القائمة الرئيسية"><a href="/ar/#features">المزايا</a><a href="/ar/#pricing">الأسعار</a><a href="/ar/#faq">الأسئلة الشائعة</a><a href="/ar/#contact">تواصل معنا</a><a class="login" href="https://app.posforyou.me/login?lang=ar">تسجيل الدخول</a></nav></details>
   </div>
 </div></header>
+<script>
+// The two header lists open without this script; it closes them after a choice, a click elsewhere or Escape, and keeps the chosen language.
+(function () {
+  var drops = Array.from(document.querySelectorAll('header.site .drop'));
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[data-lang]');
+    if (a) try { localStorage.setItem('pfy_lang', a.getAttribute('data-lang')); } catch (_) {}
+    drops.forEach(function (d) { if (!d.contains(ev.target) || ev.target.closest('a')) d.open = false; });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') drops.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  });
+})();
+</script>
 <main id="main"><div class="wrap doc">
   <h1>إشعار الخصوصية</h1>
   <h2>البيانات التي نحفظها</h2><p>اسم المنشأة والمدينة، والبريد الإلكتروني ورقم هاتف المالك، وأسماء مستخدمي الموظفين، وقائمة الطعام، والطلبات والمدفوعات المسجّلة في النظام. تُحفظ كلمات المرور ورموز PIN بتشفير أحادي الاتجاه فقط.</p><h2>الغرض</h2><p>تشغيل النظام لمنشأتك فقط (المبيعات والمطبخ والتقارير)، وإدارة اشتراكك، والتواصل معك بشأن حسابك. لا نبيع بياناتك ولا نستخدمها لأغراض إعلانية.</p><h2>مكان الحفظ</h2><p>خوادم في أوروبا (لندن، المملكة المتحدة). لا تطّلع أي منشأة إلا على بياناتها.</p><h2>مدة الحفظ</h2><p>طوال مدة وجود حسابك. عند إغلاقه نحذف بيانات منشأتك خلال 30 يومًا، ما لم يُلزمنا القانون بالاحتفاظ بها مدة أطول.</p><h2>حقوقك</h2><p>يمكنك في أي وقت طلب الاطلاع على بياناتك أو تصحيحها أو تصديرها أو حذفها عبر واتساب.</p>

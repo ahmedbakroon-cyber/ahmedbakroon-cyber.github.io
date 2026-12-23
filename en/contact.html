@@ -23,7 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=67ff5513de">
+<link rel="stylesheet" href="../style.css?v=323515ddbc">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,11 +32,26 @@
   <a class="brand" href="../en/" aria-label="POS For You"><svg width="36" height="36" viewBox="0 0 112 112" aria-hidden="true"><rect width="112" height="112" rx="30" fill="#E4572E"/><path d="M32 22 H80 V84 L74 90 L68 84 L62 90 L56 84 L50 90 L44 84 L38 90 L32 84 Z" fill="#FFFFFF"/><path d="M44 38 H60 a10 10 0 0 1 0 20 H52 V72 H44 Z M52 45 V51 H59 a3 3 0 0 0 0 -6 Z" fill="#111827" fill-rule="evenodd"/></svg><span>POS <span class="for">For You</span></span></a>
   <nav class="main" aria-label="Main menu"><a href="/en/#features">Features</a><a href="/en/#pricing">Pricing</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a></nav>
   <div class="head-actions">
-    <nav class="langs" aria-label="Language"><a href="/iletisim.html" lang="tr" hreflang="tr">TR</a><a href="/en/contact.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="/ar/contact.html" lang="ar" hreflang="ar">AR</a></nav>
+    <details class="drop langs"><summary aria-label="Language: English">English<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sheet"><a href="/ar/contact.html" lang="ar" hreflang="ar" data-lang="ar">العربية</a><a href="/iletisim.html" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></div></details>
     <a class="login" href="https://app.posforyou.me/login?lang=en">Sign in</a>
     <a class="btn btn-primary btn-sm" href="https://app.posforyou.me/signup?lang=en">Start free</a>
+    <details class="drop menu"><summary aria-label="Main menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav class="sheet" aria-label="Main menu"><a href="/en/#features">Features</a><a href="/en/#pricing">Pricing</a><a href="/en/#faq">FAQ</a><a href="/en/#contact">Contact</a><a class="login" href="https://app.posforyou.me/login?lang=en">Sign in</a></nav></details>
   </div>
 </div></header>
+<script>
+// The two header lists open without this script; it closes them after a choice, a click elsewhere or Escape, and keeps the chosen language.
+(function () {
+  var drops = Array.from(document.querySelectorAll('header.site .drop'));
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[data-lang]');
+    if (a) try { localStorage.setItem('pfy_lang', a.getAttribute('data-lang')); } catch (_) {}
+    drops.forEach(function (d) { if (!d.contains(ev.target) || ev.target.closest('a')) d.open = false; });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') drops.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  });
+})();
+</script>
 <main id="main"><div class="wrap doc legal">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../en/">Home</a> <span aria-hidden="true">/</span> <span>Contact</span></nav>
   <h1>Contact</h1>

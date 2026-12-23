@@ -569,7 +569,7 @@ header.site .login { white-space: nowrap; }
 .deep b { font-size: 19px; text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .deep span { color: var(--on-night-2); font-size: 16px; }
 .deep a:hover b { color: var(--paprika-light); }
-@media (max-width: 760px) { /* the path runs downwards */
+@media (max-width: 960px) { /* the path runs downwards */
   .start-band { padding: 28px 22px; border-radius: 26px; }
   .start .steps { grid-template-columns: 1fr; }
   .start .steps .step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 16px; padding: 0 0 26px; }
@@ -601,24 +601,7 @@ header.site .login { white-space: nowrap; }
 .dev-tablet img { border-radius: 8px; }
 .dev-phone .frame, .demo-look .frame { padding: 6px; border-radius: 26px; }
 .dev-phone img, .demo-look img { border-radius: 19px; }
-.hero2 .facts { margin-top: 36px; }
-@media (max-width: 960px) { .hero2 .scene { margin-top: 20px; gap: 22px; } .hero2 .facts { margin-top: 0; } }
-@media (max-width: 640px) { /* the till over the whole width, the tablet and the phone under it */
-  .hero2 .scene { grid-template-columns: 1fr 142px 82px 1fr; gap: 12px 26px; margin-top: 10px; }
-  .dev-desktop { grid-column: 1 / -1; }
-  .dev-tablet { grid-column: 2; }
-  .dev-phone { grid-column: 3; }
-  .dev figcaption { margin: 5px -20px 0; font-size: 14px; }
-  .dev-desktop .frame { padding: 7px; border-radius: 14px; margin-bottom: 26px; }
-  .dev-desktop img { border-radius: 7px; }
-  .dev-desktop .frame::before { height: 18px; }
-  .dev-desktop .frame::after { top: calc(100% + 18px); height: 8px; }
-  .dev-tablet .frame { padding: 12px 6px; border-radius: 16px; }
-  .dev-tablet .frame::before { top: 3px; width: 4px; height: 4px; }
-  .dev-phone .frame { padding: 4px; border-radius: 15px; }
-  .dev-phone img { border-radius: 10px; }
-}
-
+@media (max-width: 960px) { .hero2 .scene { margin-top: 20px; gap: 22px; } }
 /* First screen on phones and upright tablets: words, the demo button, prices, then a compact film with its button on it. */
 .phone-only, .to-prices { display: none; }
 .hero-video .play em { font-style: normal; }
@@ -729,3 +712,85 @@ header.site .login { white-space: nowrap; }
 @media (min-width: 641px) and (max-width: 960px) { .wa-float { transition: opacity .2s, visibility .2s; } .wa-float.away { opacity: 0; visibility: hidden; } }
 @media (max-width: 899px) { .jhint .phone-only { display: inline; } .jhint .wide-only { display: none; } }
 @media (min-width: 641px) and (max-width: 960px) { .demo-copy .btn { width: fit-content; } }
+
+/* Header on every page (owner, 2026-12-23): one language button; below the laptop width the section links are in a menu. */
+.drop { position: relative; }
+.drop, .drop[open] { border: 0; padding: 0; margin: 0; background: none; }
+.drop > summary { border: 0; margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: 12px; list-style: none; cursor: pointer; color: var(--on-night); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.drop > summary::-webkit-details-marker { display: none; }
+header.site .drop > summary::after, header.site .drop > summary::before { content: none; display: none; }
+.drop > summary:hover, .drop[open] > summary { background: var(--night-2); }
+.drop[open].langs > summary svg { transform: rotate(180deg); }
+.drop .sheet { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 6; min-width: 160px; padding: 8px; border-radius: 16px; background: var(--lit); display: grid; box-shadow: 0 18px 50px rgb(4 7 13 / .5); }
+.drop .sheet a { display: flex; align-items: center; min-height: 46px; min-width: 0; padding: 0 14px; border-radius: 10px; color: var(--lit-ink); font-size: 16px; font-weight: 700; text-decoration: none; }
+.drop .sheet a:hover { background: rgb(17 24 39 / .08); color: var(--lit-ink); }
+.langs { display: block; padding: 0; background: none; }
+.drop.menu { display: none; }
+header.site .menu .login { display: none; }
+@media (max-width: 960px) {
+  .drop.menu { display: block; }
+  .drop.menu > summary { width: 44px; padding: 0; }
+  .drop.menu .sheet { width: min(290px, calc(100vw - 32px)); }
+}
+@media (max-width: 640px) {
+  header.site .head-actions { gap: 4px; }
+  header.site .head-actions > .login { display: none; }
+  header.site .menu .login { display: flex; padding: 0 14px; font-size: 16px; margin-top: 6px; border: 1px solid rgb(17 24 39 / .2); justify-content: center; }
+  .langs > summary { padding: 0 8px; }
+  .drop.menu > summary { margin-inline-end: -10px; }
+}
+
+/* Phones and upright tablets: ONE picture. The till large, the tablet and the phone standing in front of it, and the
+   play button on it; the film opens in the same place. Without JavaScript the film and the devices stay apart. */
+@media (max-width: 960px) {
+  .js .hero2 .hero-video, .js .hero2 .scene { grid-area: 3 / 1; width: 100%; max-width: 660px; margin: 6px auto 0; }
+  .js .hero2 .scene { display: block; position: relative; padding-bottom: 44px; }
+  .js .hero-video { position: relative; align-self: stretch; min-height: 100%; }
+  .js .hero-video:not(.playing) { z-index: 2; }
+  .js .hero-video:not(.playing) .stage { visibility: hidden; }
+  .js .hero-video.playing { z-index: 3; }
+  .js .hero-video.playing + .scene { visibility: hidden; }
+  .js .hero-video .play em { width: auto; height: auto; overflow: visible; clip-path: none; bottom: 0; inset-inline: 0; font-size: 17px; line-height: 32px; text-align: center; color: var(--on-night); text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .js .hero-video .play b { background: var(--lit); box-shadow: 0 0 0 8px rgb(17 24 39 / .55); margin-bottom: 96px; }
+  .js .hero2 .dev figcaption { display: none; }
+  .js .hero2 { padding-bottom: 36px; }
+  .js .dev-desktop .frame { padding: 1.9%; border-radius: 16px; margin-bottom: 38px; }
+  .js .dev-desktop img { border-radius: 8px; }
+  .js .dev-desktop .frame::before { height: 22px; }
+  .js .dev-desktop .frame::after { top: calc(100% + 22px); height: 9px; }
+  .js .dev-tablet, .js .dev-phone { position: absolute; bottom: 48px; }
+  .js .dev-tablet { width: 25%; inset-inline-start: 0; }
+  .js .dev-phone { width: 13.5%; inset-inline-start: 27%; }
+  .js .dev-tablet .frame { padding: 9px 5px; border-radius: 13px; outline: 3px solid var(--night); }
+  .js .dev-tablet .frame::before { top: 2px; width: 4px; height: 4px; }
+  .js .dev-tablet img { border-radius: 5px; }
+  .js .dev-phone .frame { padding: 3px; border-radius: 12px; outline: 3px solid var(--night); }
+  .js .dev-phone img { border-radius: 9px; }
+}
+
+/* All features in one list. Phones: names only, the underlined ones open a page. */
+.all-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.all-features li { padding: 18px 0; border-top: 1px solid var(--night-line); }
+.all-features h3 { margin: 0 0 6px; font-size: 19px; }
+.all-features p { margin: 0; font-size: 16px; color: var(--on-night-2); }
+.all-features a { color: inherit; text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.all-features a:hover { color: var(--paprika-light); }
+@media (max-width: 640px) {
+  .all-features { gap: 0 18px; }
+  .all-features li { padding: 0; }
+  .all-features h3 { display: flex; align-items: center; min-height: 52px; margin: 0; font-size: 16px; line-height: 1.4; }
+  .all-features p { display: none; }
+  .demo-qr { display: none; }
+  .demo-card { grid-template-columns: minmax(0, 1fr) 112px; align-items: center; }
+  .demo-copy { order: 0; grid-column: 1; }
+  .demo-look { order: 1; }
+  .demo-look .frame { width: 112px; }
+}
+@media (min-width: 641px) and (max-width: 960px) { .plans:not(.static) .price { white-space: nowrap; font-size: 30px; } .plans:not(.static) .price small { font-size: 14px; } }
+/* Phones: the tablet and the phone larger (owner, 2026-12-23). They stay off the order panel with the total and Pay,
+   and the play button moves up so that it does not cover them. */
+@media (max-width: 640px) {
+  .js .dev-tablet { width: 35%; }
+  .js .dev-phone { width: 19.5%; inset-inline-start: 37.5%; }
+  .js .hero-video:not(.playing) .play b { width: 56px; height: 56px; margin-bottom: 190px; }
+}
