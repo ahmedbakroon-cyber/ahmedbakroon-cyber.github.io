@@ -23,9 +23,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=0cb5d98e51">
+<link rel="stylesheet" href="../style.css?v=c053c98cd8">
 <script>document.documentElement.classList.add('js');</script>
 <script>
+// Arriving on a page (back, or a link to one item) stands at the right place at once; only links inside the page glide.
+(function (root) {
+  root.style.scrollBehavior = 'auto';
+  addEventListener('load', function () { setTimeout(function () { root.style.scrollBehavior = ''; }, 400); });
+})(document.documentElement);
 addEventListener('pagereveal', function (ev) {
   var a = ev.viewTransition && window.navigation && navigation.activation;
   if (a && a.from && a.navigationType === 'traverse' && a.entry.index < a.from.index) document.documentElement.dataset.nav = 'back';
@@ -42,7 +47,7 @@ addEventListener('pagereveal', function (ev) {
     <details class="drop langs"><summary aria-label="اختيار اللغة: العربية"><span class="full">العربية</span><span class="short" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9"/></svg>ع</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sheet"><a href="/ar/distance-sales.html" lang="ar" hreflang="ar" data-lang="ar" aria-current="true"><bdi>العربية</bdi><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a><a href="/en/distance-sales.html" lang="en" hreflang="en" data-lang="en"><bdi>English</bdi></a><a href="/mesafeli-satis.html" lang="tr" hreflang="tr" data-lang="tr"><bdi>Türkçe</bdi></a></div></details>
     <a class="login" href="https://app.posforyou.me/login?lang=ar">تسجيل الدخول</a>
     <a class="btn btn-primary btn-sm" href="https://app.posforyou.me/signup?lang=ar">ابدأ مجانًا</a>
-    <details class="drop menu"><summary aria-label="القائمة الرئيسية"><span class="burger" aria-hidden="true"><i></i><i></i></span></summary><nav class="sheet" aria-label="القائمة الرئيسية"><a href="/ar/#features">المزايا</a><a href="/ar/#pricing">الأسعار</a><a href="/ar/#faq">الأسئلة الشائعة</a><a href="/ar/#contact">تواصل معنا</a><a class="login" href="https://app.posforyou.me/login?lang=ar">تسجيل الدخول</a></nav></details>
+    <details class="drop menu"><summary aria-label="القائمة الرئيسية"><span class="burger" aria-hidden="true"><i></i><i></i></span></summary><nav class="sheet" aria-label="القائمة الرئيسية"><a href="/ar/#features">المزايا</a><a href="/ar/#pricing">الأسعار</a><a href="/ar/#faq">الأسئلة الشائعة</a><a class="menu-wa" href="https://wa.me/905546480695"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg>واتساب</span></a><a class="login" href="https://app.posforyou.me/login?lang=ar">تسجيل الدخول</a></nav></details>
   </div>
 </div></header>
 <script>
@@ -57,27 +62,57 @@ addEventListener('pagereveal', function (ev) {
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape') drops.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
   });
-  // Small movements, for a mouse only: a main button leans towards it (10 px at most), dark cards are lit under it.
-  if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var near = null;
-  document.addEventListener('pointermove', function (ev) {
-    var b = ev.target.closest && ev.target.closest('main .btn-primary');
-    if (near && near !== b) near.style.translate = '';
-    near = b;
-    if (b) {
-      // measured where the button stands at rest, or it would run after its own movement
-      var box = b.getBoundingClientRect(), at = (getComputedStyle(b).translate + ' 0px').split(' ').map(parseFloat);
-      var lean = function (d, half) { return Math.max(-10, Math.min(10, d / half * 10)); };
-      b.style.translate = lean(ev.clientX - box.left + (at[0] || 0) - box.width / 2, box.width / 2) + 'px ' + lean(ev.clientY - box.top + (at[1] || 0) - box.height / 2, box.height / 2) + 'px';
-    }
-    var c = ev.target.closest && ev.target.closest('.demo-card, .plan:not(.selected)');
-    if (c) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', ev.clientX - r.left + 'px'); c.style.setProperty('--my', ev.clientY - r.top + 'px'); }
+  // iPhones show the pressed look of a link or button (:active) only on a page that listens for touches.
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  // One light for everything that opens something (.btn, the two trial cards, the prices, the dashboard pictures): it follows
+  // a mouse, and on a touch it shows where the finger is. Only two CSS values change, at most once per frame, and nothing moves.
+  var LIT = '.btn, .demo-card, .plan:not(.selected), .zoom', spot = null, frame = 0;
+  var light = function () {
+    frame = 0;
+    var r = spot.el.getBoundingClientRect();
+    spot.el.style.setProperty('--mx', spot.x - r.left + 'px'); spot.el.style.setProperty('--my', spot.y - r.top + 'px');
+  };
+  var at = function (ev) {
+    var el = ev.target.closest && ev.target.closest(LIT);
+    if (!el) return;
+    spot = { el: el, x: ev.clientX, y: ev.clientY };
+    if (!frame) frame = requestAnimationFrame(light);
+  };
+  // A tap is shorter than the light: it stays a moment after the finger, and goes at once when the touch becomes a scroll.
+  var held = null, off = 0, dark = function () { clearTimeout(off); if (held) held.classList.remove('touched'); held = null; };
+  document.addEventListener('pointerdown', function (ev) {
+    at(ev);
+    if (ev.pointerType === 'mouse') return;
+    dark(); held = ev.target.closest && ev.target.closest(LIT);
+    if (held) held.classList.add('touched');
   }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', function () { if (near) near.style.translate = ''; near = null; });
+  document.addEventListener('pointerup', function () { clearTimeout(off); off = setTimeout(dark, 220); }, { passive: true });
+  document.addEventListener('pointercancel', dark, { passive: true });
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.addEventListener('pointermove', at, { passive: true });
+  // A trial card opens what its own button opens (the button stays the one thing the keyboard reaches).
+  // A feature page opened from the list of the home page goes back in the history: the browser itself then restores the exact
+  // place. The mark stands on that page's own history entry, so a direct link, a new tab, another language or a second feature
+  // page keep the plain link to the item in the list.
+  var KEY = 'pfy_feature', here = location.pathname;
+  try {
+    var came = sessionStorage.getItem(KEY);
+    if (came !== null) sessionStorage.removeItem(KEY);
+    if (came === here) history.replaceState({ fromList: true }, '');
+  } catch (_) {}
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var item = ev.target.closest && ev.target.closest('.all-features a'), back = ev.target.closest && ev.target.closest('.fback');
+    try { if (item) sessionStorage.setItem(KEY, item.pathname); } catch (_) {}
+    if (back && history.state && history.state.fromList) { ev.preventDefault(); history.back(); }
+  });
+  document.addEventListener('click', function (ev) {
+    var card = ev.target.closest && ev.target.closest('.demo-card');
+    if (card && !ev.target.closest('a') && !String(getSelection())) card.querySelector('.btn').click();
+  });
 })();
 </script>
 <main id="main"><div class="wrap doc legal">
-  <nav class="crumbs" aria-label="مسار التنقّل"><a href="../ar/">الصفحة الرئيسية</a> <span aria-hidden="true">/</span> <span>عقد البيع عن بُعد</span></nav>
+  <nav class="crumbs" aria-label="مسار التنقّل"><a href="../ar/">الصفحة الرئيسية</a> <span class="sep" aria-hidden="true">›</span> <span aria-current="page">عقد البيع عن بُعد</span></nav>
   <h1>عقد البيع عن بُعد</h1>
   <h2>1. الطرفان</h2><p>البائع: POS For You. البريد الإلكتروني: ⁨destek@posforyou.me⁩. واتساب: ⁦+90 554 648 06 95⁩. الموقع: posforyou.me. تُقدَّم بيانات هوية البائع وعنوانه الكاملة للمشتري كتابيًا عند الطلب.</p><p>المشتري: الشخص أو المنشأة التي تفتح حسابًا على app.posforyou.me وتدفع. بيانات المشتري هي ما يقدّمه عند فتح الحساب وعند الدفع.</p><h2>2. موضوع العقد</h2><p>ينظّم هذا العقد بيع حق استخدام برنامج نقاط البيع السحابي POS For You للخطة والمدة التي يختارها المشتري (اشتراك)، وحقوق الطرفين وواجباتهما.</p><p>الخدمة رقمية: لا يُشحن أي منتج مادي. يعمل البرنامج في متصفح الإنترنت وفي تطبيق Windows الذي يقدّمه البائع.</p><h2>3. الخدمة والسعر</h2><p>الخطط (الأساسية، الاحترافية، غير محدودة) وما تشمله وأسعارها الشهرية والسنوية معروضة في صفحة الدفع على posforyou.me وفي صفحة الاشتراك داخل التطبيق. السنوي = سعر 10 أشهر.</p><p>السعر المعتمد هو المبلغ المعروض على الشاشة عند بدء الدفع. وعند الدفع بـ USDT هو مبلغ USDT المعروض، محسوبًا بسعر صرف ذلك اليوم.</p><h2>4. الدفع</h2><p>يتم الدفع في التطبيق من الإدارة › الاشتراك › ادفع عبر الإنترنت، ببطاقة بنكية (عبر Shopier) أو بـ USDT (Solana أو TRC20). ويمكن أيضًا بدء الاشتراك بمفتاح تفعيل من البائع.</p><p>تعالج جهةُ الدفع بيانات البطاقة؛ ولا يرى البائع بيانات البطاقة ولا يحفظها.</p><h2>5. التنفيذ</h2><p>عند وصول الدفعة يُمدَّد الاشتراك تلقائيًا في حساب المشتري، ويُرسل إشعار إلى البريد الإلكتروني للحساب. تُضاف المدة بعد تاريخ الانتهاء الحالي (وبعد نهاية التجربة إن كان في فترة التجربة).</p><p>إذا لم يُمدَّد الاشتراك بعد الدفع، يراسل المشتري البائع مع بيانات الدفعة؛ فيتحقق البائع ويبدأ الاشتراك أو يعيد المبلغ (سياسة الإلغاء والاسترجاع).</p><h2>6. المدة والتجديد</h2><p>الاشتراك للمدة المدفوعة (شهر أو 12 شهرًا). لا يوجد تجديد تلقائي ولا سحب تلقائي للمبلغ؛ ومن أراد الاستمرار يدفع من جديد.</p><p>بعد انتهاء مدة مدفوعة يمكن البيع 3 أيام إضافية. بعدها يتوقف البيع الجديد؛ ويبقى إغلاق الطلبات المفتوحة ورؤية الطلبات السابقة والتقارير ممكنًا. ولا تُحذف البيانات عند انتهاء المدة.</p><h2>7. التجربة وحق الانسحاب</h2><p>يجرّب المشتري البرنامج مجانًا 14 يومًا قبل الدفع ودون تقديم بيانات بطاقة.</p><p>لأن الخدمة تُنفَّذ إلكترونيًا لحظة وصول الدفعة، فلا يحق للمشتري المستهلك الانسحاب وفق المادة 15 من لائحة العقود عن بُعد التركية. وحالات الاسترجاع مذكورة في سياسة الإلغاء والاسترجاع.</p><h2>8. تقديم الخدمة</h2><p>يبذل البائع العناية المعقولة ليعمل البرنامج دون انقطاع أو أخطاء؛ وقد تحدث انقطاعات قصيرة بسبب الصيانة أو مزوّدي الإنترنت والخوادم. الطابعات ودرج النقود وغيرها من الأجهزة ملك للمشتري، وتُستخدم بقدر ما يبلّغ عنه تعريف Windows.</p><p>تُعالَج البيانات الشخصية كما هو موضّح في إشعار الخصوصية.</p><h2>9. النزاعات</h2><p>يحق للمشتري المستهلك التقدّم إلى هيئة التحكيم الاستهلاكي في مكان إقامته ضمن الحدود المالية التي تحددها وزارة التجارة التركية كل عام، وإلى محاكم المستهلك فيما يتجاوزها.</p><h2>10. السريان</h2><p>يقرّ المشتري قبل بدء الدفع بأنه قرأ هذا العقد ووافق عليه. ويُبرم العقد بإتمام الدفع.</p>
   
@@ -87,7 +122,7 @@ addEventListener('pagereveal', function (ev) {
 <footer class="site" id="contact"><div class="wrap">
   <div class="cols">
     <div><span class="ttl">POS For You</span>نظام الطلبات والمطبخ والإدارة للمقاهي والمطاعم.</div>
-    <div><span class="ttl">تواصل معنا</span><a href="https://wa.me/905546480695" dir="ltr">WhatsApp: ⁦+90 554 648 06 95⁩</a><br>إسطنبول، تركيا</div>
+    <div><span class="ttl">تواصل معنا</span><a href="https://wa.me/905546480695" dir="ltr">WhatsApp: <bdi class="num" dir="ltr">+90 554 648 06 95</bdi></a><br>إسطنبول، تركيا</div>
     <div><span class="ttl">قانوني</span><a href="../ar/privacy.html">إشعار الخصوصية</a><br><a href="../ar/payment.html">الاشتراك والدفع</a><br><a href="../ar/help.html">المساعدة</a><br><a href="../ar/distance-sales.html">عقد البيع عن بُعد</a><br><a href="../ar/refunds.html">سياسة الإلغاء والاسترجاع</a><br><a href="../ar/contact.html">تواصل معنا</a></div>
   </div>
   <div class="copy">© 2026 POS For You</div>

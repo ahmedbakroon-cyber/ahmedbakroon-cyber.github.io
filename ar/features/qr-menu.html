@@ -23,9 +23,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=0cb5d98e51">
+<link rel="stylesheet" href="../../style.css?v=c053c98cd8">
 <script>document.documentElement.classList.add('js');</script>
 <script>
+// Arriving on a page (back, or a link to one item) stands at the right place at once; only links inside the page glide.
+(function (root) {
+  root.style.scrollBehavior = 'auto';
+  addEventListener('load', function () { setTimeout(function () { root.style.scrollBehavior = ''; }, 400); });
+})(document.documentElement);
 addEventListener('pagereveal', function (ev) {
   var a = ev.viewTransition && window.navigation && navigation.activation;
   if (a && a.from && a.navigationType === 'traverse' && a.entry.index < a.from.index) document.documentElement.dataset.nav = 'back';
@@ -42,7 +47,7 @@ addEventListener('pagereveal', function (ev) {
     <details class="drop langs"><summary aria-label="اختيار اللغة: العربية"><span class="full">العربية</span><span class="short" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9"/></svg>ع</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sheet"><a href="/ar/features/qr-menu.html" lang="ar" hreflang="ar" data-lang="ar" aria-current="true"><bdi>العربية</bdi><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a><a href="/en/features/qr-menu.html" lang="en" hreflang="en" data-lang="en"><bdi>English</bdi></a><a href="/ozellikler/qr-menu.html" lang="tr" hreflang="tr" data-lang="tr"><bdi>Türkçe</bdi></a></div></details>
     <a class="login" href="https://app.posforyou.me/login?lang=ar">تسجيل الدخول</a>
     <a class="btn btn-primary btn-sm" href="https://app.posforyou.me/signup?lang=ar">ابدأ مجانًا</a>
-    <details class="drop menu"><summary aria-label="القائمة الرئيسية"><span class="burger" aria-hidden="true"><i></i><i></i></span></summary><nav class="sheet" aria-label="القائمة الرئيسية"><a href="/ar/#features">المزايا</a><a href="/ar/#pricing">الأسعار</a><a href="/ar/#faq">الأسئلة الشائعة</a><a href="/ar/#contact">تواصل معنا</a><a class="login" href="https://app.posforyou.me/login?lang=ar">تسجيل الدخول</a></nav></details>
+    <details class="drop menu"><summary aria-label="القائمة الرئيسية"><span class="burger" aria-hidden="true"><i></i><i></i></span></summary><nav class="sheet" aria-label="القائمة الرئيسية"><a href="/ar/#features">المزايا</a><a href="/ar/#pricing">الأسعار</a><a href="/ar/#faq">الأسئلة الشائعة</a><a class="menu-wa" href="https://wa.me/905546480695"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg>واتساب</span></a><a class="login" href="https://app.posforyou.me/login?lang=ar">تسجيل الدخول</a></nav></details>
   </div>
 </div></header>
 <script>
@@ -57,38 +62,68 @@ addEventListener('pagereveal', function (ev) {
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape') drops.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
   });
-  // Small movements, for a mouse only: a main button leans towards it (10 px at most), dark cards are lit under it.
-  if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var near = null;
-  document.addEventListener('pointermove', function (ev) {
-    var b = ev.target.closest && ev.target.closest('main .btn-primary');
-    if (near && near !== b) near.style.translate = '';
-    near = b;
-    if (b) {
-      // measured where the button stands at rest, or it would run after its own movement
-      var box = b.getBoundingClientRect(), at = (getComputedStyle(b).translate + ' 0px').split(' ').map(parseFloat);
-      var lean = function (d, half) { return Math.max(-10, Math.min(10, d / half * 10)); };
-      b.style.translate = lean(ev.clientX - box.left + (at[0] || 0) - box.width / 2, box.width / 2) + 'px ' + lean(ev.clientY - box.top + (at[1] || 0) - box.height / 2, box.height / 2) + 'px';
-    }
-    var c = ev.target.closest && ev.target.closest('.demo-card, .plan:not(.selected)');
-    if (c) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', ev.clientX - r.left + 'px'); c.style.setProperty('--my', ev.clientY - r.top + 'px'); }
+  // iPhones show the pressed look of a link or button (:active) only on a page that listens for touches.
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  // One light for everything that opens something (.btn, the two trial cards, the prices, the dashboard pictures): it follows
+  // a mouse, and on a touch it shows where the finger is. Only two CSS values change, at most once per frame, and nothing moves.
+  var LIT = '.btn, .demo-card, .plan:not(.selected), .zoom', spot = null, frame = 0;
+  var light = function () {
+    frame = 0;
+    var r = spot.el.getBoundingClientRect();
+    spot.el.style.setProperty('--mx', spot.x - r.left + 'px'); spot.el.style.setProperty('--my', spot.y - r.top + 'px');
+  };
+  var at = function (ev) {
+    var el = ev.target.closest && ev.target.closest(LIT);
+    if (!el) return;
+    spot = { el: el, x: ev.clientX, y: ev.clientY };
+    if (!frame) frame = requestAnimationFrame(light);
+  };
+  // A tap is shorter than the light: it stays a moment after the finger, and goes at once when the touch becomes a scroll.
+  var held = null, off = 0, dark = function () { clearTimeout(off); if (held) held.classList.remove('touched'); held = null; };
+  document.addEventListener('pointerdown', function (ev) {
+    at(ev);
+    if (ev.pointerType === 'mouse') return;
+    dark(); held = ev.target.closest && ev.target.closest(LIT);
+    if (held) held.classList.add('touched');
   }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', function () { if (near) near.style.translate = ''; near = null; });
+  document.addEventListener('pointerup', function () { clearTimeout(off); off = setTimeout(dark, 220); }, { passive: true });
+  document.addEventListener('pointercancel', dark, { passive: true });
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.addEventListener('pointermove', at, { passive: true });
+  // A trial card opens what its own button opens (the button stays the one thing the keyboard reaches).
+  // A feature page opened from the list of the home page goes back in the history: the browser itself then restores the exact
+  // place. The mark stands on that page's own history entry, so a direct link, a new tab, another language or a second feature
+  // page keep the plain link to the item in the list.
+  var KEY = 'pfy_feature', here = location.pathname;
+  try {
+    var came = sessionStorage.getItem(KEY);
+    if (came !== null) sessionStorage.removeItem(KEY);
+    if (came === here) history.replaceState({ fromList: true }, '');
+  } catch (_) {}
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var item = ev.target.closest && ev.target.closest('.all-features a'), back = ev.target.closest && ev.target.closest('.fback');
+    try { if (item) sessionStorage.setItem(KEY, item.pathname); } catch (_) {}
+    if (back && history.state && history.state.fromList) { ev.preventDefault(); history.back(); }
+  });
+  document.addEventListener('click', function (ev) {
+    var card = ev.target.closest && ev.target.closest('.demo-card');
+    if (card && !ev.target.closest('a') && !String(getSelection())) card.querySelector('.btn').click();
+  });
 })();
 </script>
 <main id="main"><div class="wrap fpage">
-  <nav class="crumbs" aria-label="مسار التنقّل"><a href="../../ar/">الصفحة الرئيسية</a> <span aria-hidden="true">/</span> <span>منيو QR والطلب من الطاولة</span></nav>
+  <div class="ftop"><nav class="crumbs" aria-label="مسار التنقّل"><a href="../../ar/">الصفحة الرئيسية</a> <span class="sep" aria-hidden="true">›</span> <span aria-current="page">منيو QR والطلب من الطاولة</span></nav><a class="fback" href="../../ar/#feature-qr-menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>العودة إلى المزايا</a></div>
   <div class="fhead"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16M6 10v9M18 10v9M8 5h8"/></svg></span><h1>دع الضيف يطلب من هاتفه وتفرّغ أنت للخدمة</h1><p class="lead">يفتح منيو QR بشكل مطعمك، ويعمل بالتركية والإنجليزية والعربية. تصل الطلبات إلى الكاشير برمز، أو من الطاولة إلى الفريق ليوافق عليها.</p></div>
   <div class="fbody has-shot"><ul class="fpoints"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h2>رمز طلب أو طلب من الطاولة</h2><p>يحوّل الضيف سلته إلى رمز من 6 أحرف وأرقام؛ يمسحه الكاشير أو يكتبه فيظهر الطلب. وفي الطلب من الطاولة يصل الطلب إلى الفريق باسم تلك الطاولة، وبعد موافقة الموظف يذهب إلى المطبخ.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h2>كل من على الطاولة باسمه</h2><p>إن أردت، يكتب الضيوف أسماءهم، ويختار كلٌّ منهم أصنافه من هاتفه، وتُرسل الطاولة طلبًا واحدًا؛ ويرى المطبخ لمن كل طبق.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h2>نداء النادل والماء والحساب</h2><p>يظهر نداء الضيف تنبيهاً على شاشات الكاشير والمدير؛ من يتولاه يؤشّر عليه، ويرى الضيف أن طلبه لُبّي.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h2>المنيو بشكلك</h2><p>الشعار وصورة الغلاف والألوان وأنماط جاهزة. أصناف مميزة وشارات ومعلومات الحساسية والسعرات.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h2>منيو حسب الوقت</h2><p>فئة مثل الفطور تظهر في المنيو في الساعات التي تحددها فقط؛ شاشة الكاشير تُظهر كل شيء دائماً.</p></div></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><h2>نفاد الصنف</h2><p>أوقف الصنف فيختفي من المنيو أو يظهر «نفد»؛ ولا يمكن طلبه.</p></div></li></ul><figure class="fshot phone"><img src="../../img/menu-ar.webp" width="640" height="1385" alt="منيو QR والطلب من الطاولة" loading="lazy" decoding="async"></figure></div>
-  <section class="fcta"><h2>شاهده بنفسك</h2><p>افتح المطعم التجريبي دون تسجيل، أو جرّبه مجاناً 14 يوماً.</p>
-    <div class="demo-actions"><a class="btn btn-primary" href="https://app.posforyou.me/try?lang=ar">افتح المطعم التجريبي</a><a class="btn btn-ghost" href="https://app.posforyou.me/signup?lang=ar">ابدأ مجانًا</a><a class="btn btn-ghost" href="https://wa.me/905546480695"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg>اطلب عرضًا توضيحيًا عبر واتساب</a></div>
+  <section class="fcta"><h2>شاهده بنفسك</h2><p>افتح المنيو النموذجي دون تسجيل، أو جرّب النظام مجانًا 14 يومًا.</p>
+    <div class="demo-actions"><a class="btn btn-primary" href="https://app.posforyou.me/demo?lang=ar">افتح المنيو النموذجي</a><a class="btn btn-ghost" href="https://app.posforyou.me/signup?lang=ar">ابدأ مجانًا</a><a class="btn btn-ghost" href="https://wa.me/905546480695"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg>اطلب عرضًا توضيحيًا عبر واتساب</a></div>
   </section>
   <nav class="feature-links" aria-label="مزايا أخرى"><span>مزايا أخرى:</span><a href="../../ar/features/kitchen.html">تذاكر المطبخ وشاشة المطبخ</a><a href="../../ar/features/cash-control.html">الورديات وتقرير Z ومراقبة الصندوق</a><a href="../../ar/features/stock.html">المخزون والوصفات</a></nav>
 </div></main>
 <footer class="site" id="contact"><div class="wrap">
   <div class="cols">
     <div><span class="ttl">POS For You</span>نظام الطلبات والمطبخ والإدارة للمقاهي والمطاعم.</div>
-    <div><span class="ttl">تواصل معنا</span><a href="https://wa.me/905546480695" dir="ltr">WhatsApp: ⁦+90 554 648 06 95⁩</a><br>إسطنبول، تركيا</div>
+    <div><span class="ttl">تواصل معنا</span><a href="https://wa.me/905546480695" dir="ltr">WhatsApp: <bdi class="num" dir="ltr">+90 554 648 06 95</bdi></a><br>إسطنبول، تركيا</div>
     <div><span class="ttl">قانوني</span><a href="../../ar/privacy.html">إشعار الخصوصية</a><br><a href="../../ar/payment.html">الاشتراك والدفع</a><br><a href="../../ar/help.html">المساعدة</a><br><a href="../../ar/distance-sales.html">عقد البيع عن بُعد</a><br><a href="../../ar/refunds.html">سياسة الإلغاء والاسترجاع</a><br><a href="../../ar/contact.html">تواصل معنا</a></div>
   </div>
   <div class="copy">© 2026 POS For You</div>

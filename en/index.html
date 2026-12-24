@@ -23,9 +23,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=0cb5d98e51">
+<link rel="stylesheet" href="../style.css?v=c053c98cd8">
 <script>document.documentElement.classList.add('js');</script>
 <script>
+// Arriving on a page (back, or a link to one item) stands at the right place at once; only links inside the page glide.
+(function (root) {
+  root.style.scrollBehavior = 'auto';
+  addEventListener('load', function () { setTimeout(function () { root.style.scrollBehavior = ''; }, 400); });
+})(document.documentElement);
 addEventListener('pagereveal', function (ev) {
   var a = ev.viewTransition && window.navigation && navigation.activation;
   if (a && a.from && a.navigationType === 'traverse' && a.entry.index < a.from.index) document.documentElement.dataset.nav = 'back';
@@ -42,7 +47,7 @@ addEventListener('pagereveal', function (ev) {
     <details class="drop langs"><summary aria-label="Language: English"><span class="full">English</span><span class="short" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9"/></svg>EN</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="sheet"><a href="/ar/" lang="ar" hreflang="ar" data-lang="ar"><bdi>العربية</bdi></a><a href="/en/" lang="en" hreflang="en" data-lang="en" aria-current="true"><bdi>English</bdi><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a><a href="/" lang="tr" hreflang="tr" data-lang="tr"><bdi>Türkçe</bdi></a></div></details>
     <a class="login" href="https://app.posforyou.me/login?lang=en">Sign in</a>
     <a class="btn btn-primary btn-sm" href="https://app.posforyou.me/signup?lang=en">Start free</a>
-    <details class="drop menu"><summary aria-label="Main menu"><span class="burger" aria-hidden="true"><i></i><i></i></span></summary><nav class="sheet" aria-label="Main menu"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="login" href="https://app.posforyou.me/login?lang=en">Sign in</a></nav></details>
+    <details class="drop menu"><summary aria-label="Main menu"><span class="burger" aria-hidden="true"><i></i><i></i></span></summary><nav class="sheet" aria-label="Main menu"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="menu-wa" href="https://wa.me/905546480695"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg>WhatsApp</span></a><a class="login" href="https://app.posforyou.me/login?lang=en">Sign in</a></nav></details>
   </div>
 </div></header>
 <script>
@@ -57,36 +62,64 @@ addEventListener('pagereveal', function (ev) {
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape') drops.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
   });
-  // Small movements, for a mouse only: a main button leans towards it (10 px at most), dark cards are lit under it.
-  if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var near = null;
-  document.addEventListener('pointermove', function (ev) {
-    var b = ev.target.closest && ev.target.closest('main .btn-primary');
-    if (near && near !== b) near.style.translate = '';
-    near = b;
-    if (b) {
-      // measured where the button stands at rest, or it would run after its own movement
-      var box = b.getBoundingClientRect(), at = (getComputedStyle(b).translate + ' 0px').split(' ').map(parseFloat);
-      var lean = function (d, half) { return Math.max(-10, Math.min(10, d / half * 10)); };
-      b.style.translate = lean(ev.clientX - box.left + (at[0] || 0) - box.width / 2, box.width / 2) + 'px ' + lean(ev.clientY - box.top + (at[1] || 0) - box.height / 2, box.height / 2) + 'px';
-    }
-    var c = ev.target.closest && ev.target.closest('.demo-card, .plan:not(.selected)');
-    if (c) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', ev.clientX - r.left + 'px'); c.style.setProperty('--my', ev.clientY - r.top + 'px'); }
+  // iPhones show the pressed look of a link or button (:active) only on a page that listens for touches.
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  // One light for everything that opens something (.btn, the two trial cards, the prices, the dashboard pictures): it follows
+  // a mouse, and on a touch it shows where the finger is. Only two CSS values change, at most once per frame, and nothing moves.
+  var LIT = '.btn, .demo-card, .plan:not(.selected), .zoom', spot = null, frame = 0;
+  var light = function () {
+    frame = 0;
+    var r = spot.el.getBoundingClientRect();
+    spot.el.style.setProperty('--mx', spot.x - r.left + 'px'); spot.el.style.setProperty('--my', spot.y - r.top + 'px');
+  };
+  var at = function (ev) {
+    var el = ev.target.closest && ev.target.closest(LIT);
+    if (!el) return;
+    spot = { el: el, x: ev.clientX, y: ev.clientY };
+    if (!frame) frame = requestAnimationFrame(light);
+  };
+  // A tap is shorter than the light: it stays a moment after the finger, and goes at once when the touch becomes a scroll.
+  var held = null, off = 0, dark = function () { clearTimeout(off); if (held) held.classList.remove('touched'); held = null; };
+  document.addEventListener('pointerdown', function (ev) {
+    at(ev);
+    if (ev.pointerType === 'mouse') return;
+    dark(); held = ev.target.closest && ev.target.closest(LIT);
+    if (held) held.classList.add('touched');
   }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', function () { if (near) near.style.translate = ''; near = null; });
+  document.addEventListener('pointerup', function () { clearTimeout(off); off = setTimeout(dark, 220); }, { passive: true });
+  document.addEventListener('pointercancel', dark, { passive: true });
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.addEventListener('pointermove', at, { passive: true });
+  // A trial card opens what its own button opens (the button stays the one thing the keyboard reaches).
+  // A feature page opened from the list of the home page goes back in the history: the browser itself then restores the exact
+  // place. The mark stands on that page's own history entry, so a direct link, a new tab, another language or a second feature
+  // page keep the plain link to the item in the list.
+  var KEY = 'pfy_feature', here = location.pathname;
+  try {
+    var came = sessionStorage.getItem(KEY);
+    if (came !== null) sessionStorage.removeItem(KEY);
+    if (came === here) history.replaceState({ fromList: true }, '');
+  } catch (_) {}
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var item = ev.target.closest && ev.target.closest('.all-features a'), back = ev.target.closest && ev.target.closest('.fback');
+    try { if (item) sessionStorage.setItem(KEY, item.pathname); } catch (_) {}
+    if (back && history.state && history.state.fromList) { ev.preventDefault(); history.back(); }
+  });
+  document.addEventListener('click', function (ev) {
+    var card = ev.target.closest && ev.target.closest('.demo-card');
+    if (card && !ev.target.closest('a') && !String(getSelection())) card.querySelector('.btn').click();
+  });
 })();
 </script>
 <main id="main">
 <section class="hero hero2"><div class="wrap">
   <h1>QR menu, till and kitchen screen in one system</h1>
   <div class="hero-copy">
-    <p class="lead">For cafés and restaurants: guests order from their phone, the cashier approves, and the order goes to the kitchen. Stock, shifts and reports included.</p>
+    <p class="lead">For cafés and restaurants: guests order from their phone, the cashier approves, and the order goes to the kitchen.<b>Follow your sales and till shifts from one dashboard.</b></p>
     <div class="cta-row" data-hero-actions>
-      <span class="way"><a class="btn btn-primary" href="https://app.posforyou.me/try?lang=en" data-demo="system">Try the system in a sample restaurant</a><small>As the owner: till, kitchen and reports</small></span>
-      <span class="way"><a class="btn btn-ghost" href="https://app.posforyou.me/demo?lang=en" data-demo="menu">Open the sample menu</a><small>As a guest: the menu on their phone</small></span>
+      <a class="btn btn-primary" href="#try">Try it yourself</a>
     </div>
-    <span class="note">Both open right away, no sign-up.</span>
-    <a class="to-prices" href="#pricing">Pricing</a>
+    <span class="note">Opens right away, no sign-up.</span>
   </div>
   <figure class="hero-video"><div class="stage"><video controls muted playsinline preload="none" width="1280" height="800" poster="../video/demo-en.jpg" aria-label="One-minute video: one table from the QR scan to the split bill and the review, with real screens from the demo restaurant."><source src="../video/demo-en.mp4" type="video/mp4"></video></div>
     <button type="button" class="play" data-pause="Pause the video" data-resume="Continue the video" hidden><b><span aria-hidden="true"></span><em>Watch it in one minute</em></b></button>
@@ -100,19 +133,41 @@ addEventListener('pagereveal', function (ev) {
 
 <section id="features" class="journey"><div class="wrap">
   <div class="sec-head"><h2>One order, start to finish</h2><p>Everything an order goes through, in one system.</p></div>
-  <p class="jhint" hidden><span class="wide-only">Keep scrolling or choose a step</span><span class="phone-only">Tap a number or swipe sideways</span></p>
+  <div class="jbar" hidden><p class="jhint"><span class="wide-only">Choose a step</span><span class="phone-only">Tap a number or swipe</span></p>
+    <button type="button" class="jplay" data-stop="Stop" data-play="Play" data-again="Play again"><i aria-hidden="true"></i><span>Play</span></button></div>
   <ol class="jsteps"><li class="jstep on"><h3><span class="jhead"><span class="n">1</span><span class="t">Guests order from their phones</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></h3><div class="jpanel" id="step-1"><div class="jmedia tall menu"><img src="../img/menu-en.webp" width="640" height="1385" alt="Table menu on a guest&#x27;s phone with water, waiter and bill buttons" loading="lazy" decoding="async"></div><div class="jtext"><p class="jname"><span>1</span>Guests order from their phones</p><p>A digital menu in three languages, with photos, ingredients and allergens. The table&#x27;s order reaches the team, who accept it with one tap and send it to the kitchen: no waiting, no misheard orders.</p><p class="jresult"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The order is at the till, and nobody had to wait.</span></p></div></div></li><li class="jstep"><h3><span class="jhead"><span class="n">2</span><span class="t">The kitchen sees exactly what changed</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></h3><div class="jpanel" id="step-2"><div class="jmedia wide"><img src="../img/kitchen-en.webp" width="1400" height="1034" alt="Kitchen screen with order cards and waiting times" loading="lazy" decoding="async"></div><div class="jtext"><p class="jname"><span>2</span>The kitchen sees exactly what changed</p><p>The first order arrives in full, then every addition or cancellation reaches the kitchen clearly, on paper or on screen, so the right dish goes out the first time.</p><p class="jresult"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The kitchen prepares only what changed, with no guessing.</span></p></div></div></li><li class="jstep"><h3><span class="jhead"><span class="n">3</span><span class="t">Guest calls reach the team in seconds</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></h3><div class="jpanel" id="step-3"><div class="jmedia wide pair"><img src="../img/call-alert-en.webp" width="1300" height="751" alt="Water request from table 7 on the cashier screen" loading="lazy" decoding="async"><img class="small" src="../img/call-served-en.webp" width="640" height="1385" alt="Guest menu showing that the water request was handled" loading="lazy" decoding="async"></div><div class="jtext"><p class="jname"><span>3</span>Guest calls reach the team in seconds</p><p>Requests for water, a waiter or the bill appear on the cashier and manager screens, and the guest sees when they were handled.</p><p class="jresult"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Each call is handled once, and the guest knows it.</span></p></div></div></li><li class="jstep"><h3><span class="jhead"><span class="n">4</span><span class="t">Split the bill with ease</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></h3><div class="jpanel" id="step-4"><div class="jmedia tall split"><img src="../img/split-en.webp" width="712" height="764" alt="A table&#x27;s bill split between two guests, one share paid" loading="lazy" decoding="async"></div><div class="jtext"><p class="jname"><span>4</span>Split the bill with ease</p><p>Equally or by item, in cash or by card, with what is left always clear.</p><p class="jresult"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Every guest pays their own share, and the cashier always sees what is left.</span></p></div></div></li><li class="jstep"><h3><span class="jhead"><span class="n">5</span><span class="t">Close every shift with no surprises</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></h3><div class="jpanel" id="step-5"><div class="jmedia tall shift"><img src="../img/shift-en.webp" width="712" height="514" alt="A closed shift report with the drawer matching" loading="lazy" decoding="async"></div><div class="jtext"><p class="jname"><span>5</span>Close every shift with no surprises</p><p>A cash count for every shift and a Z report that shows any overage or shortage at once.</p><p class="jresult"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You know the difference before anyone goes home.</span></p></div></div></li></ol>
 </div></section>
 
-<section class="demo-band"><div class="wrap">
-  <div class="demo-card">
-    <div class="demo-copy">
-      <h2>Your guest menu, on your phone</h2>
-      <p>See the menu the way your guests see it: in three languages, with prices and descriptions.</p>
+<section class="panel-band"><div class="wrap narrow">
+  <div class="sec-head"><h2>Your restaurant in numbers, on one dashboard</h2><p>Open it on a computer or on your phone, wherever you are.</p></div>
+  <div class="panel-look">
+    <div class="panel-day"><a class="zoom" href="../img/panel-dash-en.webp" aria-label="Enlarge the picture: Dashboard"><img class="wide" src="../img/panel-dash-en.webp" width="1092" height="1032" alt="A sample restaurant&#x27;s dashboard: today&#x27;s sales, orders, cash and card, compared with yesterday" loading="lazy" decoding="async"><img class="phone" src="../img/panel-dash-m-en.webp" width="780" height="934" alt="A sample restaurant&#x27;s dashboard: today&#x27;s sales, orders, cash and card, compared with yesterday" loading="lazy" decoding="async"><svg class="zoom-sign" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="15.5" cy="15.5" r="6"/><path d="M20 20l5 5M15.5 13v5M13 15.5h5"/></svg></a></div>
+    <div class="panel-side"><a class="zoom" href="../img/panel-report-en.webp" aria-label="Enlarge the picture: Sales report"><img src="../img/panel-report-en.webp" width="780" height="416" alt="The sales report for seven days: the period, orders and sales after discounts" loading="lazy" decoding="async"><svg class="zoom-sign" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="15.5" cy="15.5" r="6"/><path d="M20 20l5 5M15.5 13v5M13 15.5h5"/></svg></a>
+      <p class="panel-line">Add your staff, and choose a role for each of them.</p>
+      <img class="phone" src="../img/panel-staff-m-en.webp" width="780" height="152" alt="Two rows of the staff page: Ali, cashier, and Yusuf, kitchen" loading="lazy" decoding="async"><img class="wide" src="../img/panel-staff-en.webp" width="780" height="328" alt="Two rows of the staff page: Ali, cashier, and Yusuf, kitchen" loading="lazy" decoding="async"></div>
+  </div>
+  <p class="panel-note">Taken in the sample restaurant, with sample data.</p>
+  <dialog class="look" aria-label="Your restaurant in numbers, on one dashboard">
+    <div class="look-bar"><div class="look-tabs" role="group" aria-label="Your restaurant in numbers, on one dashboard"><button type="button" aria-pressed="true">Dashboard</button><button type="button" aria-pressed="false">Sales report</button></div>
+      <button type="button" class="look-close"><span>Close</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+    <div class="look-stage"><img alt="" draggable="false"></div>
+  </dialog>
+</div></section>
+
+<section class="demo-band" id="try"><div class="wrap">
+  <div class="sec-head"><h2>Try it yourself</h2><p>The way your guest sees it, and the way you run it. Both open right away, no sign-up.</p></div>
+  <div class="demo-pair">
+    <article class="demo-card demo-guest">
+      <div class="demo-copy"><h3>See the menu as a guest</h3><p>The menu as it looks on your guest&#x27;s phone: in three languages, with photos, prices and descriptions.</p></div>
+      <div class="demo-look"><div class="frame"><img src="../img/menu-demo-en.webp" width="644" height="1393" alt="The sample menu on a guest&#x27;s phone" loading="lazy" decoding="async"></div>
+        <figure class="demo-qr"><img src="../img/demo-qr-en.svg" width="168" height="168" alt="QR code that opens the sample menu" loading="lazy"><figcaption>Scan with your phone camera</figcaption></figure></div>
       <a class="btn btn-primary" href="https://app.posforyou.me/demo?lang=en" data-demo="menu">Open the sample menu</a>
-    </div>
-    <div class="demo-look"><div class="frame"><img src="../img/menu-demo-en.webp" width="644" height="1393" alt="The sample menu on a guest&#x27;s phone" loading="lazy" decoding="async"></div></div>
-    <figure class="demo-qr"><img src="../img/demo-qr-en.svg" width="168" height="168" alt="QR code that opens the sample menu" loading="lazy"><figcaption>Scan with your phone camera</figcaption></figure>
+    </article>
+    <article class="demo-card demo-owner">
+      <div class="demo-copy"><h3>Try the system as the owner</h3><p>You enter a ready sample restaurant as its manager: the dashboard and sales reports, plus the till and the kitchen.</p></div>
+      <div class="demo-look"><div class="frame"><img src="../img/cashier-en.webp" width="1600" height="1000" alt="The till of the sample restaurant" loading="lazy" decoding="async"></div></div>
+      <a class="btn btn-primary" href="https://app.posforyou.me/try?lang=en" data-demo="system">Try the sample restaurant</a>
+    </article>
   </div>
 </div></section>
 
@@ -124,7 +179,7 @@ addEventListener('pagereveal', function (ev) {
       <button type="button" data-period="y" aria-pressed="false">Yearly · 2 months free</button>
     </div>
   </div>
-  <div class="plans" role="radiogroup" aria-label="Pricing"><div class="plan" role="radio" tabindex="0" aria-checked="false" data-plan="starter" data-href="https://app.posforyou.me/signup?lang=en&plan=starter" data-cta="Start free"><div class="top"><span class="pick" aria-hidden="true"></span><span class="name">Starter</span></div><div class="price"><span dir="ltr" data-m="₺599" data-y="₺5,990">₺599</span> <small data-m="/ month" data-y="/ year">/ month</small></div><span class="for">Small cafés with one till</span><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1 device</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kitchen printer</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live reports</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>WhatsApp support</span></li></ul></div><div class="plan selected" role="radio" tabindex="0" aria-checked="true" data-plan="pro" data-href="https://app.posforyou.me/signup?lang=en&plan=pro" data-cta="Start free"><div class="top"><span class="pick" aria-hidden="true"></span><span class="name">Pro</span><span class="badge">Recommended</span></div><div class="price"><span dir="ltr" data-m="₺999" data-y="₺9,990">₺999</span> <small data-m="/ month" data-y="/ year">/ month</small></div><span class="for">Restaurants and cafés with tables</span><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>5 devices</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kitchen display (KDS)</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Staff PIN and roles</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>WhatsApp support</span></li></ul></div><div class="plan" role="radio" tabindex="0" aria-checked="false" data-plan="multi" data-href="https://app.posforyou.me/signup?lang=en&plan=multi" data-cta="Start free"><div class="top"><span class="pick" aria-hidden="true"></span><span class="name">Unlimited</span></div><div class="price"><span dir="ltr" data-m="₺1,899" data-y="₺18,990">₺1,899</span> <small data-m="/ month" data-y="/ year">/ month</small></div><span class="for">Businesses with several tills</span><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Unlimited devices</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kitchen display (KDS)</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Menu preparation with Gemini</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setup help</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Priority support</span></li></ul></div></div>
+  <div class="plans" role="radiogroup" aria-label="Pricing"><div class="plan" role="radio" tabindex="0" aria-checked="false" data-plan="starter" data-href="https://app.posforyou.me/signup?lang=en&plan=starter" data-cta="Start free"><div class="top"><span class="pick" aria-hidden="true"></span><span class="name">Starter</span></div><div class="price"><span dir="ltr" data-m="₺599" data-y="₺5,990">₺599</span> <small data-m="/ month" data-y="/ year">/ month</small></div><span class="for">Small cafés with one till</span><span class="devs">1 device</span><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1 device</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kitchen printer</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live reports</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>WhatsApp support</span></li></ul></div><div class="plan selected" role="radio" tabindex="0" aria-checked="true" data-plan="pro" data-href="https://app.posforyou.me/signup?lang=en&plan=pro" data-cta="Start free"><div class="top"><span class="pick" aria-hidden="true"></span><span class="name">Pro</span><span class="badge">Recommended</span></div><div class="price"><span dir="ltr" data-m="₺999" data-y="₺9,990">₺999</span> <small data-m="/ month" data-y="/ year">/ month</small></div><span class="for">Restaurants and cafés with tables</span><span class="devs">5 devices</span><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>5 devices</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kitchen display (KDS)</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Staff PIN and roles</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>WhatsApp support</span></li></ul></div><div class="plan" role="radio" tabindex="0" aria-checked="false" data-plan="multi" data-href="https://app.posforyou.me/signup?lang=en&plan=multi" data-cta="Start free"><div class="top"><span class="pick" aria-hidden="true"></span><span class="name">Unlimited</span></div><div class="price"><span dir="ltr" data-m="₺1,899" data-y="₺18,990">₺1,899</span> <small data-m="/ month" data-y="/ year">/ month</small></div><span class="for">Businesses with several tills</span><span class="devs">Unlimited devices</span><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Unlimited devices</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kitchen display (KDS)</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Menu preparation with Gemini</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setup help</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Priority support</span></li></ul></div></div>
   <div class="plan-go"><a class="btn btn-primary start-go" href="https://app.posforyou.me/signup?lang=en&plan=pro">Start free</a>
     <p><b>Pro</b><span>No credit card needed · cancel any time</span></p></div>
 </div></section>
@@ -136,7 +191,7 @@ addEventListener('pagereveal', function (ev) {
 
 <section class="more"><div class="wrap">
   <div class="sec-head"><h2>All features</h2></div>
-  <ul class="all-features"><li><a href="features/qr-menu.html"><h3>QR menu and table ordering</h3></a><p>The QR menu opens in your restaurant&#x27;s look and works in Turkish, English and Arabic. Orders reach the till with a code, or come from the table to the team for approval.</p></li><li><a href="features/kitchen.html"><h3>Kitchen tickets and kitchen screen</h3></a><p>The system works out what changed: after the first ticket the kitchen does not get the whole order again, only what was added or cancelled.</p></li><li><a href="features/cash-control.html"><h3>Shifts, Z report and cash control</h3></a><p>When a shift closes, the expected cash is compared with the counted cash. Who cancelled what and who gave a discount is all on record.</p></li><li><a href="features/stock.html"><h3>Stock and recipes</h3></a><p>Stock is optional. When it is on, every item with a recipe uses its ingredients the moment it goes to the kitchen; a cancelled item goes back to stock or to waste.</p></li><li><h3>Live reports</h3><p>Sales and best sellers as they happen, on your phone, from anywhere.</p></li><li><h3>Staff and roles</h3><p>Everyone gets their own account and sees only what they need.</p></li><li><h3>Customer display</h3><p>Guests see their order and the amount to pay as you ring it up.</p></li><li><h3>Works when the internet drops</h3><p>Takeaway sales keep going and sync by themselves when the connection is back.</p></li><li><h3>Three languages</h3><p>Turkish, English and Arabic for your team, your guests and your receipts.</p></li><li><h3>Works with your printers</h3><p>58 and 80 mm thermal kitchen and receipt printers and the cash drawer, through the Windows app. That computer also prints the tickets sent from phones and tablets.</p></li></ul>
+  <ul class="all-features"><li id="feature-qr-menu"><a href="features/qr-menu.html"><h3>QR menu and table ordering</h3></a><p>The QR menu opens in your restaurant&#x27;s look and works in Turkish, English and Arabic. Orders reach the till with a code, or come from the table to the team for approval.</p></li><li id="feature-kitchen"><a href="features/kitchen.html"><h3>Kitchen tickets and kitchen screen</h3></a><p>The system works out what changed: after the first ticket the kitchen does not get the whole order again, only what was added or cancelled.</p></li><li id="feature-cash-control"><a href="features/cash-control.html"><h3>Shifts, Z report and cash control</h3></a><p>When a shift closes, the expected cash is compared with the counted cash. Who cancelled what and who gave a discount is all on record.</p></li><li id="feature-stock"><a href="features/stock.html"><h3>Stock and recipes</h3></a><p>Stock is optional. When it is on, every item with a recipe uses its ingredients the moment it goes to the kitchen; a cancelled item goes back to stock or to waste.</p></li><li><h3>Live reports</h3><p>Sales and best sellers as they happen, on your phone, from anywhere.</p></li><li><h3>Staff and roles</h3><p>Everyone gets their own account and sees only what they need.</p></li><li><h3>Customer display</h3><p>Guests see their order and the amount to pay as you ring it up.</p></li><li><h3>Works when the internet drops</h3><p>Takeaway sales keep going and sync by themselves when the connection is back.</p></li><li><h3>Three languages</h3><p>Turkish, English and Arabic for your team, your guests and your receipts.</p></li><li><h3>Works with your printers</h3><p>58 and 80 mm thermal kitchen and receipt printers and the cash drawer, through the Windows app. That computer also prints the tickets sent from phones and tablets.</p></li></ul>
 </div></section>
 
 <section id="faq"><div class="wrap faq">
@@ -148,7 +203,7 @@ addEventListener('pagereveal', function (ev) {
 <footer class="site" id="contact"><div class="wrap">
   <div class="cols">
     <div><span class="ttl">POS For You</span>Orders, kitchen and management for cafés and restaurants.</div>
-    <div><span class="ttl">Contact</span><a href="https://wa.me/905546480695" dir="ltr">WhatsApp: ⁦+90 554 648 06 95⁩</a><br>Istanbul, Türkiye</div>
+    <div><span class="ttl">Contact</span><a href="https://wa.me/905546480695" dir="ltr">WhatsApp: <bdi class="num" dir="ltr">+90 554 648 06 95</bdi></a><br>Istanbul, Türkiye</div>
     <div><span class="ttl">Legal</span><a href="../en/privacy.html">Privacy notice</a><br><a href="../en/payment.html">Subscription and payment</a><br><a href="../en/help.html">Help</a><br><a href="../en/distance-sales.html">Distance sales contract</a><br><a href="../en/refunds.html">Cancellation and refund policy</a><br><a href="../en/contact.html">Contact</a></div>
   </div>
   <div class="copy">© 2026 POS For You</div>
@@ -183,38 +238,141 @@ if (wa && 'IntersectionObserver' in window) {
     seen.forEach(function (s) { if (s.isIntersecting) over.add(s.target); else over.delete(s.target); });
     wa.classList.toggle('away', over.size > 0);
   });
-  document.querySelectorAll('.hero, .journey, .pricing, .start').forEach(function (el) { watch.observe(el); });
+  document.querySelectorAll('.hero, .journey, .panel-band, .demo-band, .pricing, .start').forEach(function (el) { watch.observe(el); });
+  // On every width: the footer has the WhatsApp number itself, so the button is not needed twice.
+  new IntersectionObserver(function (seen) { wa.classList.toggle('end', seen[seen.length - 1].isIntersecting); }).observe(document.querySelector('footer.site'));
 }
-// Journey. Wide screens: the texts scroll past as usual, the picture stands beside them and follows the text being read.
-// Phones and upright tablets: five numbers in a row over one small preview, changed by a tap or a sideways swipe.
-// Without this script every step stays open. Nothing here ever scrolls the page.
+// The dashboard pictures, enlarged over the page (a native dialog: Escape, focus and the page behind are the browser's work).
+// Two named buttons or a sideways swipe change the picture, two fingers or a double tap enlarge it, one finger moves it.
+var look = document.querySelector('.look'), shots = Array.from(document.querySelectorAll('.zoom'));
+if (look && look.showModal && window.PointerEvent) {
+  var root = document.documentElement, stage = look.querySelector('.look-stage'), pic = stage.querySelector('img'), names = Array.from(look.querySelectorAll('.look-tabs button'));
+  var which = 0, z = 1, px = 0, py = 0, kept = 0, fingers = new Map(), begun = null, tapped = 0, moved = false, rtlPage = root.dir === 'rtl';
+  var place = function () {
+    var lx = Math.max(0, (pic.offsetWidth * z - stage.clientWidth) / 2), ly = Math.max(0, (pic.offsetHeight * z - stage.clientHeight) / 2);
+    px = Math.max(-lx, Math.min(lx, px)); py = Math.max(-ly, Math.min(ly, py));
+    pic.style.transform = z === 1 ? '' : 'translate(' + px + 'px,' + py + 'px) scale(' + z + ')';
+  };
+  // enlarge to "to" and keep the point (x, y) of the screen under the finger
+  var zoomTo = function (to, x, y) {
+    var b = stage.getBoundingClientRect(), cx = x - b.left - b.width / 2, cy = y - b.top - b.height / 2, k = Math.max(1, Math.min(4, to)) / z;
+    px = cx - (cx - px) * k; py = cy - (cy - py) * k; z *= k; if (z < 1.02) { z = 1; px = py = 0; }
+    place();
+  };
+  var turn = function (i) {
+    which = i; z = 1; px = py = 0; place();
+    var from = Array.from(shots[i].querySelectorAll('img')).filter(function (p) { return p.offsetParent; })[0];
+    pic.width = from.naturalWidth || from.width; pic.height = from.naturalHeight || from.height;
+    pic.style.setProperty('--w', pic.width); pic.style.setProperty('--h', pic.height);
+    pic.src = from.currentSrc || from.src; pic.alt = from.alt;
+    names.forEach(function (n, k) { n.setAttribute('aria-pressed', String(k === i)); });
+  };
+  shots.forEach(function (a, i) {
+    a.setAttribute('role', 'button'); a.setAttribute('aria-haspopup', 'dialog');
+    a.addEventListener('keydown', function (ev) { if (ev.key === ' ') { ev.preventDefault(); a.click(); } });
+    a.addEventListener('click', function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; // a new tab, as for any link
+      ev.preventDefault(); kept = window.scrollY; turn(i);
+      root.classList.add('looking'); look.showModal();
+    });
+  });
+  names.forEach(function (n, i) { n.addEventListener('click', function () { turn(i); }); });
+  look.querySelector('.look-close').addEventListener('click', function () { look.close(); });
+  look.addEventListener('close', function () {
+    root.classList.remove('looking'); fingers.clear(); begun = null;
+    shots[which].focus({ preventScroll: true }); window.scrollTo({ top: kept, behavior: 'instant' });
+  });
+  look.addEventListener('keydown', function (ev) {
+    var way = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+    if (way) { var to = which + (rtlPage ? -way : way); if (shots[to]) turn(to); }
+  });
+  ['gesturestart', 'touchmove'].forEach(function (k) { look.addEventListener(k, function (ev) { ev.preventDefault(); }, { passive: false }); });
+  look.addEventListener('wheel', function (ev) { ev.preventDefault(); if (ev.ctrlKey) zoomTo(z * Math.exp(-ev.deltaY / 120), ev.clientX, ev.clientY); }, { passive: false }); // two fingers on a trackpad
+  var mark = function () {
+    var f = Array.from(fingers.values());
+    begun = f.length ? { x: f.reduce(function (s, a) { return s + a.x; }, 0) / f.length, y: f.reduce(function (s, a) { return s + a.y; }, 0) / f.length,
+      d: f.length > 1 ? Math.hypot(f[0].x - f[1].x, f[0].y - f[1].y) : 0, n: f.length } : null;
+    return begun;
+  };
+  var start = null;
+  stage.addEventListener('pointerdown', function (ev) {
+    if (ev.button) return;
+    if (!fingers.size) { start = { x: ev.clientX, y: ev.clientY, on: ev.target === pic }; moved = false; } else moved = true;
+    fingers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); stage.setPointerCapture(ev.pointerId); mark();
+  });
+  stage.addEventListener('pointermove', function (ev) {
+    if (!fingers.has(ev.pointerId)) return;
+    fingers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 8) moved = true;
+    var was = begun, is = mark();
+    if (z > 1 || is.n > 1) { px += is.x - was.x; py += is.y - was.y; }
+    if (is.n > 1 && was.d) zoomTo(z * is.d / was.d, is.x, is.y); else if (z > 1) place();
+  });
+  var up = function (ev) {
+    if (!fingers.delete(ev.pointerId)) return;
+    var one = begun.n === 1; mark();
+    if (!one || ev.type === 'pointercancel') return;
+    var dx = ev.clientX - start.x, dy = ev.clientY - start.y;
+    if (moved) {
+      if (z === 1 && Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) { var to = which + ((dx > 0) === rtlPage ? 1 : -1); if (shots[to]) turn(to); }
+      return;
+    }
+    if (!start.on) { look.close(); return; } // beside the picture
+    if (ev.timeStamp - tapped < 320) { zoomTo(z > 1 ? 1 : 2.4, ev.clientX, ev.clientY); tapped = 0; } else tapped = ev.timeStamp;
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+}
+// Journey. All five texts stand beside one picture on wide screens; on phones five numbers over one small preview.
+// The steps play once by themselves when the visitor reaches them and stop at the last one. Any choice of the visitor
+// (a step, a sideways swipe, the stop button) ends that for good. Without this script every step stays open.
+// Nothing here ever scrolls the page.
 var steps = document.querySelector('.jsteps');
 if (steps) {
   var items = Array.from(steps.querySelectorAll('.jstep')), side = window.matchMedia('(min-width: 900px)');
-  var now = 0, held = null, rtl = document.documentElement.dir === 'rtl';
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), ctl = document.querySelector('.jplay'), STEP = 3500;
+  var now = 0, clock = null, inView = false, byHand = calm.matches, rtl = document.documentElement.dir === 'rtl';
+  steps.style.setProperty('--step', STEP + 'ms');
   var show = function (i) {
     if (i === now || i < 0 || i >= items.length) return;
     steps.style.setProperty('--from', ((i > now) === rtl ? -1 : 1) * 22 + 'px');
     now = i;
     items.forEach(function (li, k) { li.classList.toggle('on', k === i); li.querySelector('.jhead').setAttribute('aria-expanded', String(k === i)); });
   };
+  var label = function () {
+    ctl.classList.toggle('on', clock !== null);
+    ctl.querySelector('span').textContent = ctl.getAttribute(clock !== null ? 'data-stop' : now === items.length - 1 ? 'data-again' : 'data-play');
+  };
+  var halt = function () { clearTimeout(clock); clock = null; steps.classList.remove('auto'); label(); };
+  var run = function () {
+    clearTimeout(clock);
+    steps.classList.add('auto');
+    steps.querySelectorAll('img').forEach(function (p) { p.loading = 'eager'; });
+    clock = setTimeout(function turn() {
+      var next = items[now + 1] && items[now + 1].querySelector('img');
+      if (next && !next.complete) { clock = setTimeout(turn, 500); return; } // slow connection: never an empty card
+      if (now < items.length - 1) { show(now + 1); run(); } else { byHand = true; halt(); }
+    }, STEP);
+    label();
+  };
+  var choose = function (i) { byHand = true; show(i); halt(); };
   steps.classList.add('live');
-  document.querySelector('.jhint').hidden = false;
+  document.querySelector('.jbar').hidden = false;
   items.forEach(function (li, i) {
     var s = li.querySelector('.jhead'), b = document.createElement('button');
     b.type = 'button'; b.className = 'jhead'; b.innerHTML = s.innerHTML;
     b.setAttribute('aria-expanded', String(i === 0)); b.setAttribute('aria-controls', 'step-' + (i + 1));
     s.replaceWith(b);
-    b.addEventListener('click', function () { show(i); held = window.scrollY; }); // a chosen step stays until the page moves on
+    b.addEventListener('click', function () { choose(i); });
   });
-  var follow = function () {
-    if (!side.matches || (held !== null && Math.abs(window.scrollY - held) < 80)) return;
-    held = null;
-    var line = window.innerHeight * .45, at = 0;
-    items.forEach(function (li, k) { if (li.querySelector('.jhead').getBoundingClientRect().top <= line) at = k; });
-    show(at);
-  };
-  window.addEventListener('scroll', follow, { passive: true });
+  ctl.addEventListener('click', function () {
+    if (clock !== null) { byHand = true; halt(); return; }
+    if (now === items.length - 1) show(0);
+    byHand = false; run();
+  });
+  // Runs only while the steps are in the middle of the screen and the page is the one being looked at.
+  var check = function () { if (inView && !byHand && !document.hidden) { if (clock === null) run(); } else if (clock !== null) halt(); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (seen) { inView = seen[seen.length - 1].isIntersecting; check(); }, { rootMargin: '-35% 0px -35% 0px' }).observe(steps);
+  document.addEventListener('visibilitychange', check);
   // A sideways swipe only: touch-action leaves every up / down movement to the page.
   var x = null, y = 0;
   steps.addEventListener('touchstart', function (ev) { x = ev.touches.length === 1 && ev.target.closest('.jpanel') ? ev.touches[0].clientX : null; y = ev.touches[0].clientY; }, { passive: true });
@@ -222,7 +380,7 @@ if (steps) {
     if (x === null || side.matches) return;
     var dx = ev.changedTouches[0].clientX - x, dy = ev.changedTouches[0].clientY - y; x = null;
     if (Math.abs(dx) < 40 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
-    show(now + ((dx > 0) === rtl ? 1 : -1));
+    choose(now + ((dx > 0) === rtl ? 1 : -1));
   }, { passive: true });
 }
 var cards = document.querySelectorAll('.plan[role="radio"]');

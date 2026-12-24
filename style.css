@@ -165,7 +165,7 @@ footer.site { padding: 56px 0 40px; border-top: 1px solid var(--line); margin-to
 footer.site .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
 footer.site .ttl { display: block; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
 footer.site a { color: var(--slate); }
-footer.site a[href^="https://wa.me"] { white-space: nowrap; }
+footer.site .num { white-space: nowrap; } /* the line may break before the number, never inside it */
 footer.site .copy { margin-top: 28px; font-size: 14px; }
 
 /* Privacy page */
@@ -307,6 +307,12 @@ footer.site a:hover { color: var(--on-night); }
 .fpage { padding: 36px 0 56px; }
 .crumbs { font-size: 14px; color: var(--on-night-2); margin-bottom: 18px; }
 .crumbs a { color: inherit; }
+.crumbs .sep { margin-inline: 4px; }
+/* The way back to the same item of the list on the home page. */
+.ftop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 18px; }
+.ftop .crumbs { margin: 0; }
+.fback { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--night-2); color: var(--on-night); font-size: 15px; font-weight: 700; text-decoration: none; }
+[dir="rtl"] .fback svg { transform: scaleX(-1); }
 .fhead { max-width: 760px; }
 .fhead .ico { display: inline-flex; width: 52px; height: 52px; border-radius: 14px; align-items: center; justify-content: center; background: rgba(212, 69, 27, .16); color: #F0743F; }
 .fhead h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; margin: 16px 0 12px; }
@@ -377,8 +383,14 @@ header.site { border-bottom: 0; }
 /* Journey (owner, 2026-12-22): five rows that look like buttons; the open row and its panel are ONE bright shape
    (joined side by side on wide screens, stacked on phones). Pictures are whole, never cut. */
 .journey { padding-top: 40px; }
-.jhint { margin: 0 0 14px; font-weight: 700; color: var(--on-night); }
-.jhint[hidden] { display: none; }
+.jbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 0 14px; }
+.jbar[hidden] { display: none; }
+.jplay { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--night-2); color: var(--on-night); font: inherit; font-weight: 700; cursor: pointer; }
+.jplay:hover { background: #22304A; }
+.jplay:focus-visible { outline: 3px solid var(--paprika-light); outline-offset: 3px; }
+.jplay i { box-sizing: border-box; width: 0; height: 0; border-block: 7px solid transparent; border-left: 11px solid var(--paprika-light); }
+.jplay.on i { width: 11px; height: 13px; border: solid var(--paprika-light); border-width: 0 4px; }
+.jhint { margin: 0; font-weight: 700; color: var(--on-night); }
 .jsteps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .jstep { background: none; border: 0; border-radius: 0; padding: 0; min-width: 0; }
 .jstep h3 { margin: 0; font-size: 20px; font-weight: 700; }
@@ -492,15 +504,12 @@ html[lang="ar"] :is(h1, h2, h3, .price) { letter-spacing: 0; }
 .hero-video .play span { width: 0; height: 0; border-block: 9px solid transparent; border-left: 15px solid var(--action); }
 .hero-video .play[hidden] { display: none; }
 .hero-video.running .play span { width: 14px; height: 16px; border: solid var(--action); border-width: 0 5px; }
-/* The two ways to try it, side by side under the first words; one under the other on phones. */
+/* One button, down to both ways to try it (owner, 2026-12-24: one place = one button). */
 .hero2 .cta-row { gap: 16px 28px; }
 footer.site .cols > div { min-width: 0; overflow-wrap: anywhere; } /* 320 px phones */
-.hero2 .cta-row .way { display: grid; gap: 8px; align-content: start; flex: 0 1 auto; max-width: 300px; }
-.hero2 .cta-row .way small { font-size: 15px; line-height: 1.5; color: var(--on-night-2); }
-@media (min-width: 961px) {
-  .hero2 .cta-row { display: grid; grid-template: auto auto / minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px 16px; }
-  .hero2 .cta-row .way { grid-row: 1 / 3; grid-template-rows: subgrid; max-width: none; }
-  .hero2 .cta-row .btn { padding-inline: 14px; text-align: center; }
+@media (max-width: 900px) { /* the description has its own row; two columns, never narrower than the phone number */
+  footer.site .cols { grid-template-columns: repeat(2, minmax(min-content, 1fr)); }
+  footer.site .cols > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 960px) {
   .hero2 { padding-top: 24px; }
@@ -520,6 +529,7 @@ footer.site .cols > div { min-width: 0; overflow-wrap: anywhere; } /* 320 px pho
 @media (max-width: 640px) {
   .plan { padding: 20px 22px; gap: 8px; border-radius: 22px; }
   .plans.live .plan:not(.selected) ul { display: none; }
+  .plans.live .plan:not(.selected) .devs { display: block; font-size: 15px; font-weight: 700; }
   .plan .price { font-size: 34px; }
   .plan ul { flex: none; }
   .plans.static .plan ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
@@ -547,7 +557,9 @@ html[data-lang="tr"] .lost [data-lost]:not([data-lost="tr"]), html[data-lang="en
   .faq summary { padding-block: 15px; }
 }
 
-header.site .login { white-space: nowrap; }
+/* Sign in is the second choice: it answers a press like the main button and has a quiet hover, but never leans or lights up. */
+header.site .login { display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 11px; white-space: nowrap; }
+header.site .head-actions > .login:hover { background: var(--night-2); color: var(--on-night); }
 @media (max-width: 540px) { .brand > span { display: none; } }
 @media (max-width: 385px) { /* 360 px phones: everything stays inside the bar */
   header.site .wrap { gap: 6px; }
@@ -611,15 +623,14 @@ header.site .login { white-space: nowrap; }
 .dev-phone .frame, .demo-look .frame { padding: 6px; border-radius: 26px; }
 .dev-phone img, .demo-look img { border-radius: 19px; }
 @media (max-width: 960px) { .hero2 .scene { margin-top: 20px; gap: 22px; } }
-/* First screen on phones and upright tablets: words, the demo button, prices, then a compact film with its button on it. */
-.phone-only, .to-prices { display: none; }
+/* First screen on phones and upright tablets: words, the one trial button, then a compact film with its button on it. */
+.phone-only, .devs { display: none; }
 .hero-video .play em { font-style: normal; }
 @media (max-width: 960px) {
   .hero2 > .wrap { gap: 22px; }
   .hero2 .hero-copy { gap: 0; }
   .hero2 .hero-copy .lead { margin-bottom: 20px; }
   .hero2 .hero-copy .note { margin-top: 10px; }
-  .to-prices { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 4px; color: var(--on-night); font-weight: 700; text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: 2px; text-underline-offset: 7px; }
   .hero-video { width: 100%; max-width: 600px; margin-inline: auto; }
   .hero-video .play { position: absolute; inset: 0; width: 100%; margin: 0; display: grid; place-items: center; }
   .hero-video .play[hidden] { display: none; }
@@ -636,15 +647,18 @@ header.site .login { white-space: nowrap; }
   .hero2 .cta-row .btn { width: 100%; }
   .hero2 .cta-row { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero2 .cta-row .btn { text-align: center; }
-  .hero2 .cta-row .way { max-width: none; gap: 6px; }
   .hero2 .hero-copy .note { margin-top: 8px; }
-  .to-prices { margin-top: 0; }
   .hero-video .play b { width: 62px; height: 62px; }
 }
 
 /* Steps. The preview has one height for all five, so nothing moves when the step changes. */
 @keyframes jin { from { opacity: .25; transform: translateX(var(--from, 0)); } }
 .jsteps.live .jstep { display: contents; }
+/* While the steps play by themselves, a thin line under the open one shows how long it stays. */
+.jsteps.live .jhead { position: relative; }
+@keyframes jtime { from { transform: scaleX(0); } }
+.jsteps.live.auto .jstep.on .jhead::after { content: ""; position: absolute; bottom: 0; inset-inline: 10px; height: 3px; border-radius: 2px; background: var(--action); transform-origin: left; animation: jtime var(--step, 3500ms) linear both; }
+[dir="rtl"] .jsteps.live.auto .jstep.on .jhead::after { transform-origin: right; }
 .jsteps.live .jmedia img { width: auto; max-width: 100%; margin-inline: auto; }
 @media (min-width: 900px) { /* texts in the page, the picture standing beside them */
   .jsteps.live { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(10, auto); gap: 0 32px; align-items: start; }
@@ -680,6 +694,7 @@ header.site .login { white-space: nowrap; }
   .jsteps.live .jpanel .jname { font-size: 19px; line-height: 1.35; margin-bottom: 6px; }
   .jsteps.live .jpanel .jresult { margin-top: 10px; }
   .jsteps.live .jpanel:has(.tall) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .jsteps.live .jpanel:has(.split) { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
   .jsteps.live .jpanel:has(.menu) { grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); }
   .jsteps.live .jmedia.menu img { border-width: 4px; border-radius: 18px; }
   .jsteps.live .jmedia.tall img { max-height: 340px; }
@@ -687,32 +702,47 @@ header.site .login { white-space: nowrap; }
   .jsteps.live .jmedia.pair { grid-template-columns: minmax(0, 1fr) 21%; gap: 10px; width: 100%; max-width: 520px; margin-inline: auto; }
   .jsteps.live .jmedia.pair .small { border-width: 3px; border-radius: 12px; }
 }
-@media (max-width: 640px) { .jsteps.live .jpanel .jresult { display: none; } .jsteps.live .jmedia.wide > img { max-height: 190px; } }
-@media (prefers-reduced-motion: no-preference) { .jsteps.live .jstep.on .jmedia > img { animation: jin .22s ease-out; } }
-
-/* The guest menu: words and button, the menu itself, and the code that opens it. */
-.demo-card { display: grid; grid-template-columns: minmax(0, 1fr) 156px auto; gap: 0 56px; align-items: center; background: var(--band); border-radius: 30px; padding: 32px 48px; }
-.demo-look .frame { width: 156px; }
-.demo-qr { margin: 0; display: grid; justify-items: center; gap: 14px; }
-.demo-qr img { box-sizing: border-box; width: 196px; height: 196px; padding: 8px; background: #fff; border-radius: 18px; }
-.demo-qr figcaption { max-width: 196px; text-align: center; font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--on-night); }
-@media (max-width: 960px) {
-  .demo-card { grid-template-columns: minmax(0, 1fr) 116px; gap: 26px 22px; padding: 28px 22px; border-radius: 26px; }
-  .demo-copy { grid-column: 1 / -1; }
-  .demo-copy .btn { width: 100%; }
-  .demo-look { order: 1; }
-  .demo-qr { order: 0; }
-  .demo-copy { order: -1; }
-  .demo-look .frame { width: 116px; padding: 4px; border-radius: 20px; }
-  .demo-look img { border-radius: 15px; }
-  .demo-qr img { width: 156px; height: 156px; padding: 5px; border-radius: 14px; }
-  .demo-qr figcaption { max-width: 180px; font-size: 16px; }
+@media (min-width: 641px) and (max-width: 899px) { /* upright tablets: picture beside its text in every step, so no card is half empty */
+  .jsteps.live .jpanel, .jsteps.live .jpanel:has(.tall) { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: 24px; padding: 20px; align-items: center; }
+  .jsteps.live .jpanel:has(.menu) { grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); }
+  .jsteps.live .jmedia.tall img { max-height: 300px; }
 }
 @media (max-width: 640px) {
-  .demo-card { padding: 24px 20px; gap: 20px; }
-  .demo-look .frame { width: 96px; }
-  .demo-card { grid-template-columns: minmax(0, 1fr) 96px; }
-  .demo-qr img { width: 132px; height: 132px; }
+  .jsteps.live .jmedia.wide:not(.pair) > img { max-height: 190px; }
+  .jsteps.live .jpanel:has(.menu, .wide:not(.pair)) .jresult { display: none; } /* the two longest texts */
+  .jsteps.live .jpanel:has(.menu) { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+  /* The shift report is wide, not tall: over its text and as wide as the card, so step 5 is as full as the others. */
+  .jsteps.live .jpanel:has(.shift) { grid-template-columns: minmax(0, 1fr); }
+  .jsteps.live .jmedia.shift img { max-height: 200px; }
+}
+@media (prefers-reduced-motion: no-preference) { .jsteps.live .jstep.on .jmedia > img { animation: jin .22s ease-out; } }
+
+/* Two ways to try it (owner, 2026-12-24): as the guest and as the owner, one kind of card, side by side on wide
+   screens and directly under each other on phones. Pictures are whole. */
+.demo-band { scroll-margin-top: 0; }
+.demo-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.demo-card { display: grid; grid-template-rows: auto 1fr auto; gap: 28px; background: var(--band); border-radius: 30px; padding: 32px; }
+.demo-copy h3 { margin: 0 0 8px; font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; line-height: 1.3; }
+.demo-copy p { margin: 0; }
+.demo-card .btn { justify-self: start; min-width: 220px; text-align: center; }
+.demo-look { display: flex; align-items: center; justify-content: center; gap: 44px; }
+.demo-guest .demo-look .frame { width: 148px; flex: none; }
+.demo-owner .demo-look .frame { width: 100%; max-width: 520px; padding: 8px; border-radius: 18px; }
+.demo-owner .demo-look img { border-radius: 11px; }
+.demo-qr { margin: 0; display: grid; justify-items: center; gap: 12px; }
+.demo-qr img { box-sizing: border-box; width: 168px; height: 168px; padding: 7px; background: #fff; border-radius: 16px; }
+.demo-qr figcaption { max-width: 180px; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--on-night); }
+@media (max-width: 960px) { .demo-card { padding: 26px 22px; gap: 22px; } .demo-look { gap: 20px; } .demo-guest .demo-look .frame { width: 128px; } .demo-qr img { width: 132px; height: 132px; } .demo-card .btn { justify-self: stretch; min-width: 0; } }
+@media (max-width: 760px) {
+  .demo-pair { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .demo-qr { display: none; }
+  .demo-guest { grid-template: auto 1fr / minmax(0, 1fr) 112px; gap: 18px 20px; }
+  .demo-guest .demo-look { grid-area: 1 / 2 / 3 / 3; }
+  .demo-guest .demo-look .frame { width: 112px; padding: 4px; border-radius: 20px; }
+  .demo-guest .demo-look img { border-radius: 15px; }
+  .demo-guest .btn { align-self: end; padding-inline: 12px; }
+  .demo-owner .demo-look .frame { padding: 6px; border-radius: 15px; }
+  .demo-owner .demo-look img { border-radius: 10px; }
 }
 
 /* One sign-up button after the prices, for the plan that is chosen. */
@@ -723,7 +753,6 @@ header.site .login { white-space: nowrap; }
 @media (max-width: 640px) { .plan-go { margin-top: 18px; } .plan-go .btn { width: 100%; min-width: 0; } }
 @media (min-width: 641px) and (max-width: 960px) { .wa-float { transition: opacity .2s, visibility .2s; } .wa-float.away { opacity: 0; visibility: hidden; } }
 @media (max-width: 899px) { .jhint .phone-only { display: inline; } .jhint .wide-only { display: none; } }
-@media (min-width: 641px) and (max-width: 960px) { .demo-copy .btn { width: fit-content; } }
 
 /* Header on every page (owner, 2026-12-23): one language button; below the laptop width the section links are in a menu.
    Both open quiet dark lists in the page's own colours, never a white box over the headline. */
@@ -788,9 +817,13 @@ header.site .menu .login { display: none; }
 :root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
 @supports (transition-timing-function: linear(0, 1)) { :root { --spring: linear(0, .42 12%, .86 24%, 1.08 36%, 1.1 44%, 1.03 58%, .99 72%, 1); } }
 @media (prefers-reduced-motion: no-preference) {
-  .btn { transition: scale .35s var(--spring), translate .35s cubic-bezier(.22, 1, .36, 1), background-color .2s; }
-  .btn:active, .drop > summary:active, .play:active { scale: .95; transition-duration: .09s; }
-  .demo-card, .plan:not(.selected) { background-image: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px), rgb(255 255 255 / .09), transparent 70%); }
+  .btn { transition: scale .35s var(--spring), background-color .2s; }
+  .login { transition: scale .35s var(--spring), background-color .2s; }
+  .btn:is(:active, .touched), .login:active, .drop > summary:active, .play:active { scale: .97; transition-duration: .09s; }
+  .js .demo-card, .plan, .zoom { transition: scale .35s var(--spring), background-color .2s; }
+  .js .demo-card:is(:active, .touched):not(:has(.btn:active)), .plan:is(:active, .touched):not(:has(.btn:active)), .zoom:is(:active, .touched) { scale: .99; transition-duration: .09s; }
+  .menu .sheet .login { transform-origin: left; }
+  [dir="rtl"] .menu .sheet .login { transform-origin: right; }
   /* a question opens from where it stands */
   .faq details { interpolate-size: allow-keywords; }
   .faq details::details-content { height: 0; overflow: clip; transition: height .32s cubic-bezier(.22, 1, .36, 1), content-visibility .32s allow-discrete; }
@@ -847,18 +880,25 @@ header.site .menu .login { display: none; }
 .all-features p { margin: 0; font-size: 16px; color: var(--on-night-2); }
 .all-features a { color: inherit; text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .all-features a:hover { color: var(--paprika-light); }
-@media (max-width: 640px) {
+@media (max-width: 640px) { /* the ones that open a page: a row each, with an arrow; the others in two columns, names only */
   .all-features { gap: 0 18px; }
   .all-features li { padding: 0; }
+  .all-features li:has(a) { grid-column: 1 / -1; }
   .all-features h3 { display: flex; align-items: center; min-height: 52px; margin: 0; font-size: 16px; line-height: 1.4; }
+  .all-features h3:not(a h3) { font-weight: 500; color: var(--on-night-2); }
+  .all-features a { display: block; text-decoration: none; }
+  .all-features a h3 { justify-content: space-between; font-size: 17px; }
+  .all-features a h3::after { content: ""; flex: none; width: 9px; height: 9px; margin-inline: 12px 4px; border: solid var(--paprika-light); border-width: 2px 2px 0 0; rotate: 45deg; }
+  [dir="rtl"] .all-features a h3::after { rotate: -135deg; }
   .all-features p { display: none; }
-  .demo-qr { display: none; }
-  .demo-card { grid-template-columns: minmax(0, 1fr) 112px; align-items: center; }
-  .demo-copy { order: 0; grid-column: 1; }
-  .demo-look { order: 1; }
-  .demo-look .frame { width: 112px; }
 }
-@media (min-width: 641px) and (max-width: 960px) { .plans:not(.static) .price { white-space: nowrap; font-size: 30px; } .plans:not(.static) .price small { font-size: 14px; } }
+@media (min-width: 641px) and (max-width: 960px) {
+  .plans .price { white-space: nowrap; font-size: 30px; }
+  .plans .price small { font-size: 14px; }
+  .plans.static .plan { padding-inline: 18px; }
+  .plans.static .plan-cta { padding-inline: 8px; gap: 6px; font-size: 14px; white-space: nowrap; }
+  .plans.static .plan-cta svg { flex: none; width: 16px; height: 16px; margin: 0; }
+}
 /* Phones: the tablet and the phone larger (owner, 2026-12-23). They stay off the order panel with the total and Pay,
    and the play button moves up so that it does not cover them. */
 @media (max-width: 640px) {
@@ -866,3 +906,108 @@ header.site .menu .login { display: none; }
   .js .dev-phone { width: 19.5%; inset-inline-start: 37.5%; }
   .js .hero-video:not(.playing) .play b { width: 56px; height: 56px; margin-bottom: 190px; }
 }
+
+/* The badge sits on the card's upper edge where three cards stand close together, so every price stays on one line. */
+@media (min-width: 641px) and (max-width: 1200px) {
+  .plan { position: relative; }
+  .plan .badge { position: absolute; top: -13px; inset-inline-start: 22px; }
+}
+@media (min-width: 641px) and (max-width: 800px) { .plan .top .name { font-size: 18px; white-space: nowrap; } }
+/* The WhatsApp button has its own strip beside the text: a narrower page and a smaller button until the margins are wide enough. */
+@media (min-width: 961px) and (max-width: 1340px) {
+  .wrap { width: min(1180px, 100% - 124px); }
+  .wa-float { width: 46px; min-width: 46px; height: 46px; padding: 0 9px; inset-inline-end: 8px; }
+  .wa-float svg { width: 28px; height: 28px; }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .dev-phone figcaption { white-space: normal; } }
+.wa-float { transition: opacity .2s, visibility .2s; }
+.wa-float.end { opacity: 0; visibility: hidden; }
+
+/* The owner's dashboard (owner, 2026-12-24): a compact look at it, narrower than the page: today's dashboard, and beside it the
+   head of the sales report with two people of the staff page under it. The app's own dark mode, so it sits in the night.
+   Phones get their own crop of the dashboard, all one under the other. */
+.hero2 .hero-copy .lead b { display: block; margin-top: 10px; font-weight: 700; color: var(--on-night); text-wrap: balance; }
+.panel-band { padding: 24px 0 32px; }
+.panel-band .narrow { max-width: 900px; }
+.panel-band .sec-head { margin-bottom: 24px; }
+.panel-look { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.panel-look img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.panel-side > img, .zoom { box-shadow: 0 0 0 1px var(--night-line); }
+.zoom { position: relative; display: block; border-radius: 16px; cursor: zoom-in; }
+.zoom-sign { position: absolute; top: 10px; inset-inline-end: 10px; border-radius: 50%; background: var(--night-2); color: var(--on-night); }
+.panel-look img.phone { display: none; }
+.panel-line { margin: 22px 0 12px; font-size: 18px; line-height: 1.5; color: var(--on-night); text-wrap: balance; }
+.panel-note { margin: 14px 0 0; font-size: 14px; color: var(--on-night-2); }
+/* Tablets upright: the phone's own pictures, two columns, so the texts stay as large as on a phone. */
+@media (max-width: 960px) {
+  .panel-look { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .panel-look .panel-day img.wide { display: none; }
+  .panel-look .panel-day img.phone { display: block; }
+}
+@media (max-width: 720px) {
+  .panel-band .narrow { max-width: 422px; }
+  .panel-look { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .panel-look .panel-side img.wide { display: none; }
+  .panel-look .panel-side img.phone { display: block; }
+  .panel-line { margin: 16px 0 10px; }
+  .zoom-sign { top: 6px; inset-inline-end: 6px; width: 26px; height: 26px; }
+}
+
+/* One light and one press for the whole site (owner, 2026-12-24), after "Start free" and the sample menu card. What opens
+   something carries a soft white light under the mouse; a finger sees it where it touches. It lies over the element
+   (nothing is measured or moved) and only its opacity changes. What only switches (steps, prices, questions) changes colour. */
+.btn, .demo-card, .plan { position: relative; }
+.btn, .js .demo-card, .plan, .zoom, .jhead, .toggle button, .faq summary, .jplay { -webkit-tap-highlight-color: transparent; }
+.js .demo-card { cursor: pointer; }
+.btn::after, .demo-card::after, .plan:not(.selected)::after, .zoom::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(var(--spot, 280px) circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / var(--glow, .09)), transparent 70%); }
+.btn { --spot: 120px; --glow: .24; }
+.zoom { --glow: .13; }
+:is(.btn, .demo-card, .plan, .zoom):is(:active, .touched)::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { :is(.btn, .demo-card, .plan, .zoom):hover::after { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.btn, .demo-card, .plan, .zoom)::after { transition: opacity .25s; }
+  .jhead, .toggle button, .faq summary, .jplay { transition: background-color .2s, color .2s, box-shadow .2s; }
+}
+.jsteps.live .jstep:not(.on) .jhead:active { background: #2A3957; }
+.jplay:active { background: #2A3957; }
+.toggle button[aria-pressed="false"]:active { background: #2A3957; color: var(--on-night); }
+.faq summary:active { color: var(--paprika-light); }
+@media (hover: hover) {
+  .jsteps.live .jstep:not(.on) .jhead:hover { box-shadow: inset 0 0 0 1px #4A5B7C; }
+  .toggle button[aria-pressed="false"]:hover { color: var(--on-night); box-shadow: inset 0 0 0 1px #4A5B7C; }
+  .faq summary:hover { color: var(--paprika-light); }
+}
+@media (max-width: 899px) { .jsteps.live .jstep:not(.on) .jhead:is(:hover, :active) { background: none; box-shadow: none; } .jsteps.live .jstep:not(.on) .jhead:active .n { background: #3A4966; } }
+:is(.btn, .plan, .zoom, .jhead, .jplay, .toggle button, .faq summary, .look button):focus-visible { outline: 3px solid var(--paprika-light); outline-offset: 3px; }
+
+/* A dashboard picture enlarged over the page. */
+.looking { overflow: hidden; scrollbar-gutter: stable; }
+.look { box-sizing: border-box; width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; border: 0; color: var(--on-night); background: none;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); overscroll-behavior: contain; }
+.look[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; }
+.look::backdrop { background: rgb(6 10 18 / .93); }
+.look-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: min(1000px, 100%); margin-inline: auto; }
+.look-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--night-2); }
+.look button { min-height: 44px; border: 0; border-radius: 11px; padding: 0 16px; background: transparent; color: var(--on-night-2); font: 700 15px var(--font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.look-tabs button[aria-pressed="true"] { background: var(--lit); color: var(--lit-ink); }
+.look-tabs button[aria-pressed="false"]:active { background: #2A3957; }
+.look .look-close { display: inline-flex; align-items: center; gap: 9px; min-height: 52px; border-radius: 14px; background: var(--night-2); color: var(--on-night); }
+.look .look-close:active { background: #2A3957; }
+@media (hover: hover) { .look-tabs button[aria-pressed="false"]:hover { color: var(--on-night); box-shadow: inset 0 0 0 1px #4A5B7C; } .look .look-close:hover { background: #2A3957; } }
+.look-stage { display: grid; place-items: center; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.look-stage img { display: block; width: min(100%, calc(var(--w) * 1px), calc((100dvh - 110px) * var(--w) / var(--h))); height: auto; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--night-line); outline: 1px solid var(--night-line); outline-offset: -1px; -webkit-touch-callout: none; }
+@media (max-width: 420px) { .look button { padding: 0 11px; font-size: 14px; } .look .look-close { padding: 0 13px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .look[open] { animation: look-in .2s ease-out; }
+  .look[open]::backdrop { animation: look-fade .2s ease-out; }
+  @keyframes look-in { from { opacity: 0; scale: .98; } }
+  @keyframes look-fade { from { opacity: 0; } }
+}
+
+/* "Back to features" answers like the other quiet buttons; WhatsApp in the menu carries its own green sign. */
+.fback:active { background: #2A3957; }
+@media (hover: hover) { .fback:hover { background: #22304A; color: var(--on-night); box-shadow: inset 0 0 0 1px #4A5B7C; } }
+.fback:focus-visible { outline: 3px solid var(--paprika-light); outline-offset: 3px; }
+.menu-wa span { display: inline-flex; align-items: center; gap: 10px; }
+.menu-wa svg { width: 24px; height: 24px; color: #25D366; }
