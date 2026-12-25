@@ -928,8 +928,9 @@ header.site .menu .login { display: none; }
    Phones get their own crop of the dashboard, all one under the other. */
 .hero2 .hero-copy .lead b { display: block; margin-top: 10px; font-weight: 700; color: var(--on-night); text-wrap: balance; }
 .panel-band { padding: 24px 0 32px; }
-.panel-band .narrow { max-width: 900px; }
-.panel-band .sec-head { margin-bottom: 24px; }
+/* One box in the lighter navy of "Try it yourself" (owner, 2026-12-25); the pictures keep the page's own dark, so they stand out in it. */
+.panel-box { background: var(--band); border-radius: 30px; padding: 40px; }
+.panel-band .sec-head { margin-bottom: 28px; }
 .panel-look { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: 28px; align-items: center; }
 .panel-look img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .panel-side > img, .zoom { box-shadow: 0 0 0 1px var(--night-line); }
@@ -940,12 +941,13 @@ header.site .menu .login { display: none; }
 .panel-note { margin: 14px 0 0; font-size: 14px; color: var(--on-night-2); }
 /* Tablets upright: the phone's own pictures, two columns, so the texts stay as large as on a phone. */
 @media (max-width: 960px) {
+  .panel-box { padding: 30px 24px; }
   .panel-look { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .panel-look .panel-day img.wide { display: none; }
   .panel-look .panel-day img.phone { display: block; }
 }
 @media (max-width: 720px) {
-  .panel-band .narrow { max-width: 422px; }
+  .panel-box { padding: 26px 16px 22px; }
   .panel-look { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .panel-look .panel-side img.wide { display: none; }
   .panel-look .panel-side img.phone { display: block; }
