@@ -769,6 +769,8 @@ header.site .drop > summary::after, header.site .drop > summary::before { conten
 .drop .sheet a { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 44px; min-width: 0; padding: 0 12px; border-radius: 11px; color: var(--on-night); font-size: 15px; font-weight: 600; text-decoration: none; }
 .drop .sheet a:hover { background: rgb(255 255 255 / .07); color: var(--on-night); }
 .langs { display: block; padding: 0; background: none; }
+/* Same behaviour as the lists of the program: never taller than the screen, the page behind stays still. */
+.drop .sheet { max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; }
 .langs .sheet { width: 156px; }
 .langs .sheet a:not([aria-current]) { color: var(--on-night-2); }
 .langs .sheet a[aria-current="true"] { background: none; }
