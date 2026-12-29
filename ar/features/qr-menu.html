@@ -7,7 +7,7 @@
 <meta name="description" content="يمسح الضيف رمز QR على الطاولة، ويرى المنيو بلغته ويطلب. ويقبل الفريق الطلب بلمسة واحدة. نداء النادل والماء والحساب يصل إلى شاشات الموظفين.">
 <meta name="theme-color" content="#111827">
 <link rel="canonical" href="https://posforyou.me/ar/features/qr-menu.html">
-<link rel="alternate" hreflang="tr" href="https://posforyou.me/ozellikler/qr-menu.html"><link rel="alternate" hreflang="en" href="https://posforyou.me/en/features/qr-menu.html"><link rel="alternate" hreflang="ar" href="https://posforyou.me/ar/features/qr-menu.html">
+<link rel="alternate" hreflang="tr" href="https://posforyou.me/ozellikler/qr-menu.html"><link rel="alternate" hreflang="en" href="https://posforyou.me/en/features/qr-menu.html"><link rel="alternate" hreflang="ar" href="https://posforyou.me/ar/features/qr-menu.html"><link rel="alternate" hreflang="x-default" href="https://posforyou.me/ozellikler/qr-menu.html">
 <meta property="og:title" content="منيو QR والطلب من الطاولة · POS For You">
 <meta property="og:description" content="يمسح الضيف رمز QR على الطاولة، ويرى المنيو بلغته ويطلب. ويقبل الفريق الطلب بلمسة واحدة. نداء النادل والماء والحساب يصل إلى شاشات الموظفين.">
 <meta property="og:url" content="https://posforyou.me/ar/features/qr-menu.html">
@@ -23,8 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=d74432d9a2">
+<link rel="stylesheet" href="../../style.css?v=e9ca32a7aa">
 <script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الصفحة الرئيسية", "item": "https://posforyou.me/ar/"}, {"@type": "ListItem", "position": 2, "name": "منيو QR والطلب من الطاولة", "item": "https://posforyou.me/ar/features/qr-menu.html"}]}</script>
 <script>
 // Arriving on a page (back, or a link to one item) stands at the right place at once; only links inside the page glide.
 (function (root) {
@@ -134,7 +135,7 @@ document.querySelectorAll('.film').forEach(function (box) {
   b.type = 'button'; b.setAttribute('aria-label', v.getAttribute('aria-label')); b.appendChild(document.createElement('span'));
   v.controls = false; box.appendChild(b);
   b.addEventListener('click', function () { v.controls = true; b.remove(); v.focus(); v.play().catch(function () {}); });
-  v.addEventListener('play', function () { document.querySelectorAll('.film video').forEach(function (o) { if (o !== v) o.pause(); }); });
+  v.addEventListener('play', function () { document.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); });
   var d = box.closest('details');
   if (d) d.addEventListener('toggle', function () { if (!d.open) v.pause(); });
 });

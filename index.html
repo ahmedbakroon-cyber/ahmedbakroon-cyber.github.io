@@ -7,7 +7,7 @@
 <meta name="description" content="Masadan QR sipariş, akıllı mutfak fişi ve ekranı, hızlı kasa, vardiya ve Z raporu, stok ve canlı raporlar tek sistemde. 14 gün ücretsiz.">
 <meta name="theme-color" content="#111827">
 <link rel="canonical" href="https://posforyou.me/">
-<link rel="alternate" hreflang="tr" href="https://posforyou.me/"><link rel="alternate" hreflang="en" href="https://posforyou.me/en/"><link rel="alternate" hreflang="ar" href="https://posforyou.me/ar/">
+<link rel="alternate" hreflang="tr" href="https://posforyou.me/"><link rel="alternate" hreflang="en" href="https://posforyou.me/en/"><link rel="alternate" hreflang="ar" href="https://posforyou.me/ar/"><link rel="alternate" hreflang="x-default" href="https://posforyou.me/">
 <meta property="og:title" content="POS For You · Kafe ve restoranlar için kasa, mutfak ve rapor sistemi">
 <meta property="og:description" content="Masadan QR sipariş, akıllı mutfak fişi ve ekranı, hızlı kasa, vardiya ve Z raporu, stok ve canlı raporlar tek sistemde. 14 gün ücretsiz.">
 <meta property="og:url" content="https://posforyou.me/">
@@ -23,8 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=d74432d9a2">
+<link rel="stylesheet" href="style.css?v=e9ca32a7aa">
 <script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://posforyou.me/#org", "name": "POS For You", "url": "https://posforyou.me/", "logo": "https://posforyou.me/apple-touch-icon.png"}, {"@type": "SoftwareApplication", "name": "POS For You", "url": "https://posforyou.me/", "description": "Masadan QR sipariş, akıllı mutfak fişi ve ekranı, hızlı kasa, vardiya ve Z raporu, stok ve canlı raporlar tek sistemde. 14 gün ücretsiz.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Windows", "inLanguage": ["tr", "en", "ar"], "publisher": {"@id": "https://posforyou.me/#org"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "TRY", "lowPrice": 599, "highPrice": 1899, "offerCount": 3}}]}</script>
 <script>
 // Arriving on a page (back, or a link to one item) stands at the right place at once; only links inside the page glide.
 (function (root) {
@@ -201,6 +202,7 @@ addEventListener('pagereveal', function (ev) {
 
 <section class="more"><div class="wrap">
   <div class="sec-head"><h2>Tüm özellikler</h2></div>
+  <figure class="deep-film"><div class="film"><video controls playsinline preload="none" width="1280" height="720" poster="video/deep-tr.jpg" aria-label="Sistemin tamamı bir dakikada (müzikli)"><source src="video/deep-tr.mp4" type="video/mp4"></video></div><figcaption>Sistemin tamamı bir dakikada (müzikli)</figcaption></figure>
   <ul class="all-features"><li id="feature-qr-menu"><a href="ozellikler/qr-menu.html"><h3>QR menü ve masadan sipariş</h3></a><p>QR menü restoranınızın görünümünde açılır, Türkçe, İngilizce ve Arapça çalışır. Sipariş kasaya bir kodla ya da masadan onay için ekibe gelir.</p></li><li id="feature-kitchen"><a href="ozellikler/kitchen.html"><h3>Mutfak fişi ve mutfak ekranı</h3></a><p>Sistem siparişteki değişikliği kendisi hesaplar: mutfak ilk siparişten sonra tüm siparişi yeniden değil, yalnızca eklenen ya da iptal edilen ürünü görür.</p></li><li id="feature-cash-control"><a href="ozellikler/cash-control.html"><h3>Vardiya, Z raporu ve kasa kontrolü</h3></a><p>Vardiya kapanınca beklenen nakit ile sayılan nakit karşılaştırılır. Kim neyi iptal etti, kim indirim yaptı, hepsi kayıtlı.</p></li><li id="feature-stock"><a href="ozellikler/stock.html"><h3>Stok ve reçeteler</h3></a><p>Stok isteğe bağlıdır. Açtığınızda reçetesi olan her ürün, malzemesini mutfağa gittiği anda düşer; iptal edilen ürün stoğa ya da fireye döner.</p></li><li><h3>Canlı raporlar</h3><p>Satışlar ve en çok satanlar anında, telefonunuzdan, her yerden.</p></li><li><h3>Personel ve yetkiler</h3><p>Herkesin kendi hesabı var ve herkes sadece işine yarayanı görür.</p></li><li><h3>Müşteri ekranı</h3><p>Misafir, siparişini ve ödeyeceği tutarı siz girerken görür.</p></li><li><h3>İnternet kesilse de</h3><p>Paket satış sürer, bağlantı gelince kendiliğinden eşitlenir.</p></li><li><h3>Üç dil</h3><p>Ekibiniz, misafirleriniz ve fişleriniz için Türkçe, İngilizce ve Arapça.</p></li><li><h3>Yazıcılarınızla uyumlu</h3><p>58 ve 80 mm termal mutfak ve fiş yazıcıları ile para çekmecesi, Windows uygulamasıyla. Telefon ve tabletten gelen fişleri de o bilgisayar basar.</p></li></ul>
 </div></section>
 
@@ -416,6 +418,17 @@ document.querySelectorAll('.toggle button').forEach(function (b) {
     document.querySelectorAll('.toggle button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     document.querySelectorAll('[data-m]').forEach(function (el) { el.textContent = el.getAttribute('data-' + p); });
   });
+});
+</script>
+<script>
+document.querySelectorAll('.film').forEach(function (box) {
+  var v = box.querySelector('video'), b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', v.getAttribute('aria-label')); b.appendChild(document.createElement('span'));
+  v.controls = false; box.appendChild(b);
+  b.addEventListener('click', function () { v.controls = true; b.remove(); v.focus(); v.play().catch(function () {}); });
+  v.addEventListener('play', function () { document.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); });
+  var d = box.closest('details');
+  if (d) d.addEventListener('toggle', function () { if (!d.open) v.pause(); });
 });
 </script>
 </body>

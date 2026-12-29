@@ -1031,3 +1031,6 @@ header.site .menu .login { display: none; }
 .with-films .film { margin-top: 16px; }
 .fshot figcaption { margin-top: 10px; color: var(--on-night-2); font-size: 15px; }
 .with-films h3 { margin-top: 0; }
+.deep-film { margin: 0 0 44px; }
+.deep-film .film { max-width: 900px; }
+.deep-film figcaption { margin-top: 10px; color: var(--on-night-2); font-size: 15px; }
