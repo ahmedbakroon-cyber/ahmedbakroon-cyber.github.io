@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=b6be7654cb">
+<link rel="stylesheet" href="../style.css?v=76c9ddb955">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الصفحة الرئيسية", "item": "https://posforyou.me/ar/"}, {"@type": "ListItem", "position": 2, "name": "المساعدة", "item": "https://posforyou.me/ar/help.html"}]}</script>
 <script>
@@ -132,6 +132,7 @@ addEventListener('pagereveal', function (ev) {
 document.querySelectorAll('.film').forEach(function (box) {
   var v = box.querySelector('video'), b = document.createElement('button');
   b.type = 'button'; b.setAttribute('aria-label', v.getAttribute('aria-label')); b.appendChild(document.createElement('span'));
+  if (box.dataset.play) { var w = document.createElement('em'); w.textContent = box.dataset.play; b.appendChild(w); }
   v.controls = false; box.appendChild(b);
   b.addEventListener('click', function () { v.controls = true; b.remove(); v.focus(); v.play().catch(function () {}); });
   v.addEventListener('play', function () { document.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); });

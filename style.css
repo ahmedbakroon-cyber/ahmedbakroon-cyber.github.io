@@ -1019,7 +1019,7 @@ header.site .menu .login { display: none; }
 /* Films in their place (2026-12-29): under the answer or method they explain. */
 .film { position: relative; max-width: 340px; }
 .film video { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--night-line); background: #111827; }
-.film button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: 18px; background: rgb(17 24 39 / .45); cursor: pointer; }
+.film button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: 18px; background: rgb(17 24 39 / .45); font: inherit; cursor: pointer; }
 .film button span { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--lit); }
 .film button span::after { content: ""; margin-left: 5px; border-block: 11px solid transparent; border-left: 18px solid var(--action); }
 .film button:hover span { background: #fff; }
@@ -1032,7 +1032,19 @@ header.site .menu .login { display: none; }
 .fshot figcaption { margin-top: 10px; color: var(--on-night-2); font-size: 15px; }
 .with-films h3 { margin-top: 0; }
 .deep-film { margin: 0 0 44px; }
-.deep-film .film { max-width: 900px; }
+.deep-film .film { max-width: none; }
+/* The film of all features has a cover with a title on it: nothing dims it, and the button says what it plays. */
+.deep-film .film button { display: flex; align-items: flex-end; justify-content: flex-start; padding: 0 5% 13%; background: none; }
+.deep-film .film button span { display: none; }
+.deep-film .film button em { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--lit); color: var(--lit-ink); font: inherit; font-size: 18px; font-weight: 700; }
+.deep-film .film button em::before { content: ""; border-block: 9px solid transparent; border-left: 15px solid var(--action); }
+.deep-film .film button:hover em { background: #fff; }
+.deep-film .film video { border-radius: 24px; }
+@media (max-width: 640px) {
+  .deep-film .film button { align-items: center; justify-content: center; padding: 0; }
+  .deep-film .film button em { width: 62px; height: 62px; padding: 0 0 0 5px; justify-content: center; gap: 0; font-size: 0; }
+  .deep-film .film button em::before { border-block-width: 11px; border-left-width: 18px; }
+}
 .deep-film figcaption { margin-top: 10px; color: var(--on-night-2); font-size: 15px; }
 
 /* Links to the films on the help page (2026-12-30): the question itself, with a play sign. */

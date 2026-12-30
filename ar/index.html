@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=b6be7654cb">
+<link rel="stylesheet" href="../style.css?v=76c9ddb955">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://posforyou.me/#org", "name": "POS For You", "url": "https://posforyou.me/", "logo": "https://posforyou.me/apple-touch-icon.png"}, {"@type": "SoftwareApplication", "name": "POS For You", "url": "https://posforyou.me/ar/", "description": "الطلب من الطاولة عبر QR، وتذاكر المطبخ وشاشته، والكاشير، والورديات مع تقرير Z، والمخزون والتقارير اللحظية في نظام واحد. مجانًا لمدة 14 يومًا.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Windows", "inLanguage": ["tr", "en", "ar"], "publisher": {"@id": "https://posforyou.me/#org"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "TRY", "lowPrice": 599, "highPrice": 1899, "offerCount": 3}}]}</script>
 <script>
@@ -192,7 +192,7 @@ addEventListener('pagereveal', function (ev) {
 
 <section class="more"><div class="wrap">
   <div class="sec-head"><h2>كل المزايا</h2></div>
-  <figure class="deep-film"><div class="film"><video controls playsinline preload="none" width="1280" height="720" poster="../video/deep-ar.jpg" aria-label="النظام كله في دقيقة تقريبًا (مع موسيقى)"><source src="../video/deep-ar.mp4" type="video/mp4"></video></div><figcaption>النظام كله في دقيقة تقريبًا (مع موسيقى)</figcaption></figure>
+  <figure class="deep-film"><div class="film" data-play="شاهد كل المزايا"><video controls playsinline preload="none" width="1280" height="720" poster="../video/deep-ar.jpg" aria-label="النظام كله في دقيقة تقريبًا (مع موسيقى)"><source src="../video/deep-ar.mp4" type="video/mp4"></video></div><figcaption>النظام كله في دقيقة تقريبًا (مع موسيقى)</figcaption></figure>
   <ul class="all-features"><li id="feature-qr-menu"><a href="features/qr-menu.html"><h3>منيو QR والطلب من الطاولة</h3></a><p>يظهر منيو QR بهوية مطعمك، ويعمل بالتركية والإنجليزية والعربية. تصل الطلبات إلى الكاشير برمز، أو من الطاولة إلى الفريق ليوافق عليها.</p></li><li id="feature-kitchen"><a href="features/kitchen.html"><h3>تذاكر المطبخ وشاشة المطبخ</h3></a><p>يحسب النظام ما تغيّر بنفسه: بعد التذكرة الأولى لا يصل إلى المطبخ الطلب كاملًا من جديد، بل ما أُضيف أو أُلغي فقط.</p></li><li id="feature-cash-control"><a href="features/cash-control.html"><h3>الورديات وتقرير Z ومراقبة الصندوق</h3></a><p>عند إغلاق الوردية يُقارن النقد المتوقع بالنقد المعدود. من ألغى ماذا ومن أعطى خصمًا، كله مسجّل.</p></li><li id="feature-stock"><a href="features/stock.html"><h3>المخزون والوصفات</h3></a><p>تتبّع المخزون اختياري. عند تفعيله، تُخصم مواد كل صنف له وصفة لحظة إرساله إلى المطبخ. وعند إلغاء الصنف، تُعاد مواده إلى المخزون أو تُسجَّل كهدر.</p></li><li><h3>تقارير لحظية</h3><p>تابع مبيعاتك والأصناف الأكثر مبيعًا لحظةً بلحظة، من هاتفك ومن أي مكان.</p></li><li><h3>الموظفون والصلاحيات</h3><p>لكل موظف حسابه، ولا يرى إلا ما يلزمه.</p></li><li><h3>شاشة للزبون</h3><p>يرى الزبون طلبه والمبلغ المطلوب أثناء تسجيلك للطلب.</p></li><li><h3>يعمل حتى عند انقطاع الإنترنت</h3><p>تستمر مبيعات السفري، وتُزامَن تلقائيًا عند عودة الاتصال.</p></li><li><h3>ثلاث لغات</h3><p>العربية والتركية والإنجليزية لفريقك ولزبائنك وعلى الوصولات.</p></li><li><h3>يعمل مع طابعاتك</h3><p>تعمل طابعات المطبخ والوصولات الحرارية مقاس 58 و80 ملم ودرج النقود عبر برنامج Windows. ويطبع كمبيوتر المحل أيضًا التذاكر المرسلة من الهواتف والأجهزة اللوحية.</p></li></ul>
 </div></section>
 
@@ -414,6 +414,7 @@ document.querySelectorAll('.toggle button').forEach(function (b) {
 document.querySelectorAll('.film').forEach(function (box) {
   var v = box.querySelector('video'), b = document.createElement('button');
   b.type = 'button'; b.setAttribute('aria-label', v.getAttribute('aria-label')); b.appendChild(document.createElement('span'));
+  if (box.dataset.play) { var w = document.createElement('em'); w.textContent = box.dataset.play; b.appendChild(w); }
   v.controls = false; box.appendChild(b);
   b.addEventListener('click', function () { v.controls = true; b.remove(); v.focus(); v.play().catch(function () {}); });
   v.addEventListener('play', function () { document.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); });

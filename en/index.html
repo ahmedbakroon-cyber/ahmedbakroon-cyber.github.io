@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=b6be7654cb">
+<link rel="stylesheet" href="../style.css?v=76c9ddb955">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://posforyou.me/#org", "name": "POS For You", "url": "https://posforyou.me/", "logo": "https://posforyou.me/apple-touch-icon.png"}, {"@type": "SoftwareApplication", "name": "POS For You", "url": "https://posforyou.me/en/", "description": "QR table ordering, kitchen tickets and screen, register, shifts with a Z report, stock and live reports in one system. Free for 14 days.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Windows", "inLanguage": ["tr", "en", "ar"], "publisher": {"@id": "https://posforyou.me/#org"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "TRY", "lowPrice": 599, "highPrice": 1899, "offerCount": 3}}]}</script>
 <script>
@@ -192,7 +192,7 @@ addEventListener('pagereveal', function (ev) {
 
 <section class="more"><div class="wrap">
   <div class="sec-head"><h2>All features</h2></div>
-  <figure class="deep-film"><div class="film"><video controls playsinline preload="none" width="1280" height="720" poster="../video/deep-en.jpg" aria-label="The whole system in about a minute (with music)"><source src="../video/deep-en.mp4" type="video/mp4"></video></div><figcaption>The whole system in about a minute (with music)</figcaption></figure>
+  <figure class="deep-film"><div class="film" data-play="Watch every feature"><video controls playsinline preload="none" width="1280" height="720" poster="../video/deep-en.jpg" aria-label="The whole system in about a minute (with music)"><source src="../video/deep-en.mp4" type="video/mp4"></video></div><figcaption>The whole system in about a minute (with music)</figcaption></figure>
   <ul class="all-features"><li id="feature-qr-menu"><a href="features/qr-menu.html"><h3>QR menu and table ordering</h3></a><p>The QR menu matches your restaurant&#x27;s style and works in Turkish, English and Arabic. Orders reach the register through a code, or go from the table to your team for approval.</p></li><li id="feature-kitchen"><a href="features/kitchen.html"><h3>Kitchen tickets and kitchen screen</h3></a><p>The system works out what changed: after the first ticket the kitchen does not get the whole order again, only what was added or cancelled.</p></li><li id="feature-cash-control"><a href="features/cash-control.html"><h3>Shifts, Z report and cash control</h3></a><p>When a shift closes, the expected cash is compared with the counted cash. Who cancelled what and who gave a discount is all on record.</p></li><li id="feature-stock"><a href="features/stock.html"><h3>Stock and recipes</h3></a><p>Stock tracking is optional. When enabled, ingredients are deducted for each item with a recipe as soon as it is sent to the kitchen. For cancelled items, ingredients are returned to stock or recorded as waste.</p></li><li><h3>Live reports</h3><p>Sales and best sellers as they happen, on your phone, from anywhere.</p></li><li><h3>Staff and roles</h3><p>Everyone gets their own account and sees only what they need.</p></li><li><h3>Customer display</h3><p>Guests see their order and the amount to pay as you ring it up.</p></li><li><h3>Works when the internet drops</h3><p>Takeaway sales keep going and sync by themselves when the connection is back.</p></li><li><h3>Three languages</h3><p>Turkish, English and Arabic for your team, your guests and your receipts.</p></li><li><h3>Works with your printers</h3><p>58 and 80 mm thermal kitchen and receipt printers and the cash drawer, through the Windows app. That computer also prints the tickets sent from phones and tablets.</p></li></ul>
 </div></section>
 
@@ -414,6 +414,7 @@ document.querySelectorAll('.toggle button').forEach(function (b) {
 document.querySelectorAll('.film').forEach(function (box) {
   var v = box.querySelector('video'), b = document.createElement('button');
   b.type = 'button'; b.setAttribute('aria-label', v.getAttribute('aria-label')); b.appendChild(document.createElement('span'));
+  if (box.dataset.play) { var w = document.createElement('em'); w.textContent = box.dataset.play; b.appendChild(w); }
   v.controls = false; box.appendChild(b);
   b.addEventListener('click', function () { v.controls = true; b.remove(); v.focus(); v.play().catch(function () {}); });
   v.addEventListener('play', function () { document.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); });
