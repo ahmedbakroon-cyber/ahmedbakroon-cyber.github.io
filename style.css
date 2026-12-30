@@ -1034,3 +1034,11 @@ header.site .menu .login { display: none; }
 .deep-film { margin: 0 0 44px; }
 .deep-film .film { max-width: 900px; }
 .deep-film figcaption { margin-top: 10px; color: var(--on-night-2); font-size: 15px; }
+
+/* Links to the films on the help page (2026-12-30): the question itself, with a play sign. */
+.film-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 12px 0 0; }
+.film-links a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--on-night); text-decoration: none; }
+.film-links a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.film-links svg { flex: none; color: var(--paprika-light); }
+details .film-links { margin: -6px 0 18px; }
+@media (min-width: 961px) and (max-width: 1180px) { nav.main .more-words { display: none; } nav.main { gap: 20px; } nav.main a, header.site .btn { white-space: nowrap; } }
