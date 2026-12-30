@@ -1054,3 +1054,18 @@ header.site .menu .login { display: none; }
 .film-links svg { flex: none; color: var(--paprika-light); }
 details .film-links { margin: -6px 0 18px; }
 @media (min-width: 961px) and (max-width: 1180px) { nav.main .more-words { display: none; } nav.main { gap: 20px; } nav.main a, header.site .btn { white-space: nowrap; } }
+
+/* Currency switch and the apps (2026-12-30). */
+.toggles { display: flex; flex-wrap: wrap; gap: 10px; }
+.toggle.cur[hidden], .cur-note[hidden] { display: none; }
+.toggle.cur button { min-width: 48px; padding: 0 14px; }
+.cur-note { margin: 16px 0 0; color: var(--on-night-2); font-size: 15px; }
+.paypage .toggle.cur { margin-bottom: 18px; }
+.apps ul { list-style: none; margin: 0; padding: 0; }
+.apps li { display: grid; grid-template-columns: 220px minmax(0, 1fr) 250px; gap: 8px 28px; align-items: center; padding: 24px 0; border-top: 1px solid var(--night-line); }
+.apps h3 { margin: 0; font-size: 24px; text-align: start; }
+html[dir="rtl"] .apps h3[dir="ltr"] { text-align: right; }
+.apps p { margin: 0; font-size: 18px; }
+.apps small { display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--on-night-2); }
+.apps .btn { justify-content: center; }
+@media (max-width: 960px) { .apps li { grid-template-columns: 1fr; gap: 10px; } .apps .btn { justify-self: stretch; margin-top: 6px; } }
