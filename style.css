@@ -767,6 +767,7 @@ header.site .drop > summary::after, header.site .drop > summary::before { conten
 .drop .short { display: none; }
 .drop .sheet { position: absolute; top: calc(100% + 10px); inset-inline-end: 0; z-index: 6; display: grid; gap: 2px; padding: 6px; border: 1px solid var(--night-line); border-radius: 16px; background: var(--night-2); box-shadow: 0 16px 40px rgb(4 7 13 / .45); }
 .drop .sheet a { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 44px; min-width: 0; padding: 0 12px; border-radius: 11px; color: var(--on-night); font-size: 15px; font-weight: 600; text-decoration: none; }
+.drop .sheet a.nav-help { justify-content: flex-start; gap: .3em; } /* two words of one link stay together */
 .drop .sheet a:hover { background: rgb(255 255 255 / .07); color: var(--on-night); }
 .langs { display: block; padding: 0; background: none; }
 /* Same behaviour as the lists of the program: never taller than the screen, the page behind stays still. */
