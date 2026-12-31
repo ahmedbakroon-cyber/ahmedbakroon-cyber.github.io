@@ -1070,3 +1070,14 @@ html[dir="rtl"] .apps h3[dir="ltr"] { text-align: right; }
 .apps small { display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--on-night-2); }
 .apps .btn { justify-content: center; }
 @media (max-width: 960px) { .apps li { grid-template-columns: 1fr; gap: 10px; } .apps .btn { justify-self: stretch; margin-top: 6px; } }
+
+/* Footer: logo buttons, and links as calm lines instead of a block of underlined text (owner, 2026-12-31) */
+footer.site .ttl { font-size: 17px; margin-bottom: 10px; }
+footer.site .links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+footer.site .links a { display: inline-flex; align-items: center; min-height: 40px; color: var(--on-night); text-decoration: none; }
+footer.site .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+footer.site .links > span:not(.ttl) { margin-top: 8px; }
+footer.site .social { display: flex; gap: 12px; margin-top: 18px; }
+footer.site .social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--night-2); color: var(--on-night); }
+footer.site .social a:hover { background: var(--night-line); color: var(--on-night); }
+footer.site .copy { padding-top: 20px; border-top: 1px solid var(--night-line); }
